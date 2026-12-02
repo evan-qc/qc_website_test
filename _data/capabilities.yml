@@ -29,6 +29,11 @@
 #                      { name, url }. Omit for no proof link. A url may be an
 #                      external site (https://...).
 #
+# `pages` lists the front-door service pages (_services/) for this
+# capability, as URLs. Each renders as a "Learn more" link on its
+# what-we-do.html section and its homepage tile, labelled with the service
+# page's title. A URL with no published service page is skipped.
+#
 # Proofs on what-we-do.html: `proofs` is a list of { text, url, label }.
 # `label` is the link text and defaults to "Read it".
 # Pick a study whose front matter `capabilities` includes this tile's slug.
@@ -63,6 +68,7 @@
 
 - slug: custom-apps
   short: "Custom Applications"
+  pages: ["/custom-software/", "/airtable-zapier/"]
   title: "Custom Applications"
   tagline: "Replace the pile of spreadsheets with one system your team runs the work in."
   tile_problem: "Nine spreadsheets and a group text are running the operation."
@@ -92,6 +98,7 @@
 
 - slug: automation
   short: "Automation &amp; Integration"
+  pages: ["/airtable-zapier/"]
   title: "Automation &amp; Integration"
   aliases: [integration]
   tagline: "Stop entering the same information three times."
@@ -141,8 +148,11 @@
       url: "/foil/"
       label: "Get the field guide"
 
+# TODO(case-study): no published Managed IT case study yet. Add a `proofs`
+# entry when one exists (local search ledger Q8, Q16).
 - slug: managed-it
   short: "Managed IT"
+  pages: ["/it-support/", "/microsoft-365/"]
   title: "Managed IT"
   tagline: "IT support from people who have run it for a county."
   tile_problem: "Your IT department is whoever is best with computers."
@@ -166,6 +176,7 @@
 
 - slug: assessments
   short: "Technology &amp; Security Assessments"
+  pages: ["/cybersecurity/"]
   title: "Technology &amp; Security Assessments"
   tagline: "An honest read on where you stand and what to fix first."
   tile_problem: "You're not sure your IT would hold up on a bad day."
@@ -236,10 +247,13 @@
 
 - slug: web
   short: "Websites &amp; Custom Software"
+  pages: ["/website-design/", "/custom-software/"]
   title: "Websites &amp; Custom Software"
   tagline: "A website you are proud to send people to, and software when nothing off the shelf fits."
   tile_problem: "Your website was homemade, and it shows."
   tile_line: "A fast, modern site you can keep current, and custom software when nothing off the shelf fits."
+  # TODO(case-study): a dedicated cccturin.com website case study, once we
+  # have the facts (local search ledger Q8, Q16). Then point proofs at it.
   tile_proofs:
     - name: "cccturin.com"
       url: "https://cccturin.com"

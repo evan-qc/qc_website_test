@@ -79,6 +79,17 @@
                         <li><a href="{{ '/our-why.html' | relative_url }}">Our Why</a></li>
                     </ul>
                 </div>
+                {%- assign footer_services = site.services | sort: "rank" %}
+                {%- if footer_services.size > 0 %}
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        {%- for svc in footer_services %}
+                        <li><a href="{{ svc.url | relative_url }}">{{ svc.title }}</a></li>
+                        {%- endfor %}
+                    </ul>
+                </div>
+                {%- endif %}
                 <div>
                     <h4>More</h4>
                     <ul>
@@ -87,7 +98,7 @@
                         <li><a href="{{ '/privacy.html' | relative_url }}">Privacy Policy</a></li>
                     </ul>
                 </div>
-                <div>
+                <div class="footer-contact">
                     <h4>Contact</h4>
                     <ul>
                         <li><a href="{{ '/get-started.html' | relative_url }}">Let's Talk</a></li>

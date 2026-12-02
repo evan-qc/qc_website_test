@@ -1,0 +1,239 @@
+---
+layout: default
+---
+{%- comment -%}
+  Front-door service page (_services/*.md). The page is mostly data: front
+  matter fills nine sections in a fixed order, and anything a page leaves
+  empty is skipped rather than shown blank.
+
+    1. Hero      eyebrow, h1 (service + region), lead, calls to action
+    2. Problem   the buyer's problem in their words. `problem` and
+                 `problem_body`, else the `capability`'s tile_problem and
+                 body from _data/capabilities.yml (referenced, not copied).
+    3. Included  `included` list, `entry_offer` ("How it starts")
+    4. Price     `price_from`. Empty (the default) hides it. Never guessed.
+    5. Proof     `proofs`: a list of { cap, url } picking proof lines out of
+                 _data/capabilities.yml (omit url for all of that cap's);
+                 `practitioner`: a capability slug whose "Who does this
+                 work" block to show, or `practitioner_custom` { label,
+                 text } when no capability carries one; `case_studies`:
+                 slugs to show as cards; `zapier_partner: true` adds the
+                 partner directory line.
+    6. Local     the office, the service area (_data/service_area.yml), the
+                 repo's existing "in your building this week" line, and
+                 links to published town pages.
+    7. FAQ       `faq`: { question, answer }. An empty answer hides the
+                 entry. Answers are Markdown.
+    8. Next      `next_step` (not `next`, which Jekyll reserves): { heading, body, example: { text, url }, link: {
+                 label, url } }, the bridge into analytics, automation, AI.
+    9. CTA       phone, booking (when set), the free session, and "Get IT
+                 help" when `it_related` is true.
+
+  Service JSON-LD goes out at the end (_includes/schema-service.html).
+{%- endcomment -%}
+{%- assign caps = site.data.capabilities -%}
+{%- assign main_cap = caps | where: "slug", page.capability | first -%}
+{%- assign problem = page.problem | default: main_cap.tile_problem -%}
+{%- assign problem_body = page.problem_body | default: main_cap.body -%}
+{%- if site.booking_url and site.booking_url != "" -%}
+  {%- assign session_url = site.booking_url | relative_url -%}{%- assign session_track = "booking" -%}
+{%- else -%}
+  {%- assign session_url = '/get-started.html' | relative_url -%}{%- assign session_track = "" -%}
+{%- endif -%}
+
+<!-- 1. Hero -->
+<section class="hero hero-compact">
+    <div class="hero-content">
+        <span class="eyebrow">{{ page.eyebrow | default: page.title }}</span>
+        <h1>{{ page.h1 }}</h1>
+        {%- if page.lead %}
+        <p class="lead">{{ page.lead }}</p>
+        {%- endif %}
+        <div class="hero-cta-row">
+            <a href="{{ session_url }}" class="btn btn-amber"{% if session_track != "" %} data-track="{{ session_track }}"{% endif %}>Book a free session</a>
+            {% include phone-link.html class="btn btn-ghost" %}
+        </div>
+    </div>
+</section>
+
+<!-- 2. The problem -->
+{%- if problem or problem_body %}
+<section class="section">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>{{ page.problem_heading | default: "Sound familiar?" }}</h2>
+        </div>
+        {%- if problem %}
+        <blockquote class="pull-quote">{{ problem }}</blockquote>
+        {%- endif %}
+        {%- if problem_body %}
+        <p>{{ problem_body }}</p>
+        {%- endif %}
+    </div>
+</section>
+{%- endif %}
+
+<!-- 3 + 4. What's included, how it starts, and the price -->
+{%- if page.included or page.entry_offer %}
+<section class="section section-alt">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>What's included</h2>
+        </div>
+        {%- if page.included %}
+        <ul class="arrow-list">
+            {%- for item in page.included %}
+            <li>{{ item }}</li>
+            {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- if page.entry_offer %}
+        <h3 class="service-subhead">How it starts</h3>
+        <p>{{ page.entry_offer }}</p>
+        {%- endif %}
+        {%- if page.price_from and page.price_from != "" %}
+        <p class="service-price"><span class="capability-proof-label">Starting at</span> {{ page.price_from }}</p>
+        {%- endif %}
+    </div>
+</section>
+{%- endif %}
+
+<!-- 5. Proof -->
+{%- capture proof_html %}
+    {%- for ref in page.proofs %}
+    {%- assign ref_cap = caps | where: "slug", ref.cap | first %}
+    {%- for proof in ref_cap.proofs %}
+    {%- if ref.url == nil or proof.url == ref.url %}
+        <p class="capability-proof">
+            <span class="capability-proof-label">Proof</span>
+            {{ proof.text }}
+            <a href="{{ proof.url | relative_url }}" class="card-link">{{ proof.label | default: "Read it" }}</a>
+        </p>
+    {%- endif %}
+    {%- endfor %}
+    {%- endfor %}
+    {%- if page.zapier_partner and site.zapier_partner_url and site.zapier_partner_url != "" %}
+        <p class="capability-proof">
+            <span class="capability-proof-label">Proof</span>
+            Quantify is listed in Zapier's partner directory.
+            <a href="{{ site.zapier_partner_url }}" class="card-link" rel="noopener">See the listing</a>
+        </p>
+    {%- endif %}
+    {%- assign who_cap = caps | where: "slug", page.practitioner | first %}
+    {%- if who_cap.practitioner %}
+        <p class="capability-proof capability-proof--who">
+            <span class="capability-proof-label">{{ who_cap.practitioner_label | default: "Who does this work" }}</span>
+            {{ who_cap.practitioner }}
+        </p>
+        {%- if who_cap.practitioner_kicker %}<p>{{ who_cap.practitioner_kicker }}</p>{% endif %}
+    {%- elsif page.practitioner_custom.text %}
+        <p class="capability-proof capability-proof--who">
+            <span class="capability-proof-label">{{ page.practitioner_custom.label | default: "Who does this work" }}</span>
+            {{ page.practitioner_custom.text }}
+        </p>
+    {%- endif %}
+{%- endcapture %}
+{%- assign proof_html = proof_html | strip %}
+{%- if proof_html != "" or page.case_studies.size > 0 %}
+<section class="section">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>{{ page.proof_heading | default: "Proof, not promises" }}</h2>
+        </div>
+        {{ proof_html }}
+    </div>
+    {%- if page.case_studies.size > 0 %}
+    <div class="container u-mt-8">
+        <div class="card-grid case-grid">
+            {%- for slug in page.case_studies %}
+            {%- assign path = "_case_studies/" | append: slug | append: ".md" %}
+            {%- assign study = site.case_studies | where: "path", path | first %}
+            {%- if study %}{% include case-study-card.html study=study %}{% endif %}
+            {%- endfor %}
+        </div>
+    </div>
+    {%- endif %}
+</section>
+{%- endif %}
+
+<!-- 6. Local proof -->
+{%- assign area = site.data.service_area %}
+<section class="section section-alt">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>Local, and close by</h2>
+        </div>
+        <p>We're based at {{ site.address_street }} in {{ site.address_locality }}. Anywhere in the North Country, we can be in your building this week.</p>
+        <p>We work across {{ area.counties | array_to_sentence_string }} counties: {% for town in area.towns %}{% assign town_page = nil %}{% if town.page %}{% assign town_page = site.locations | where: "url", town.page | first %}{% endif %}{% if town_page %}<a href="{{ town.page | relative_url }}">{{ town.name }}</a>{% else %}{{ town.name }}{% endif %}, {% endfor %}and everywhere in between.</p>
+    </div>
+</section>
+
+<!-- 7. FAQ -->
+{%- assign faq_count = 0 %}
+{%- for item in page.faq %}{% if item.answer and item.answer != "" %}{% assign faq_count = faq_count | plus: 1 %}{% endif %}{% endfor %}
+{%- if faq_count > 0 %}
+<section class="section">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>Questions people ask</h2>
+        </div>
+        <div class="faq">
+            {%- for item in page.faq %}
+            {%- if item.answer and item.answer != "" %}
+            <details class="faq-item">
+                <summary>{{ item.question }}</summary>
+                <div class="faq-answer">
+                    {{ item.answer | markdownify }}
+                </div>
+            </details>
+            {%- endif %}
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+{%- endif %}
+
+<!-- 8. What clients do next: the bridge into analytics, automation, and AI -->
+{%- if page.next_step %}
+<section class="section section-alt">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>{{ page.next_step.heading | default: "What clients do next" }}</h2>
+        </div>
+        {%- if page.next_step.body %}
+        <p>{{ page.next_step.body }}</p>
+        {%- endif %}
+        {%- if page.next_step.example.text %}
+        <p class="capability-proof">
+            <span class="capability-proof-label">Example</span>
+            {{ page.next_step.example.text }}
+            {%- if page.next_step.example.url %} <a href="{{ page.next_step.example.url | relative_url }}" class="card-link">Read it</a>{% endif %}
+        </p>
+        {%- endif %}
+        {%- if page.next_step.link.url %}
+        <p class="u-mt-6"><a href="{{ page.next_step.link.url | relative_url }}" class="card-link">{{ page.next_step.link.label }}</a></p>
+        {%- endif %}
+    </div>
+</section>
+{%- endif %}
+
+<!-- 9. Call to action -->
+<section class="cta-banner">
+    <div class="container">
+        <h2>{{ page.cta_heading | default: "Start with a conversation, not a contract." }}</h2>
+        <p>{{ page.cta_body | default: "One free hour on where the pain is, then a written assessment you keep, whether or not you hire us." }}</p>
+        <div class="hero-cta-row service-cta-row">
+            {%- assign it_help_btn = "" %}
+            {%- if page.it_related %}{% capture it_help_btn %}{% include it-help-link.html class="btn btn-amber" %}{% endcapture %}{% endif %}
+            {%- if it_help_btn != "" %}
+            {{ it_help_btn }}
+            <a href="{{ session_url }}" class="btn btn-ghost"{% if session_track != "" %} data-track="{{ session_track }}"{% endif %}>Book a free session</a>
+            {%- else %}
+            <a href="{{ session_url }}" class="btn btn-amber"{% if session_track != "" %} data-track="{{ session_track }}"{% endif %}>Book a free session</a>
+            {%- endif %}
+        </div>
+        {% include direct-contact.html class="direct-contact--on-dark" %}
+    </div>
+</section>
+
+{% include schema-service.html %}

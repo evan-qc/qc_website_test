@@ -133,6 +133,11 @@ collections:
   case_studies:
     output: true
     permalink: /case-studies/:name/
+  # Front-door service pages (IT support, websites, QuickBooks, ...), one
+  # file each in _services/, served at the site root: /it-support/.
+  services:
+    output: true
+    permalink: /:name/
 
 # Default layouts per content type
 defaults:
@@ -147,6 +152,22 @@ defaults:
       # renumbering the others. Unranked studies fall back to 9999 (last).
       rank: 9999
       capabilities: []  # keeps capability filtering safe when none are tagged
+  - scope:
+      path: ""
+      type: services
+    values:
+      layout: service
+      active_nav: capabilities
+      # `rank` orders the service lists (what-we-do.html, the footer),
+      # lowest first, spaced by 10 like case studies.
+      rank: 9999
+      # Empty hides the price block and the schema `offers`. Never guess.
+      price_from: ""
+      # true adds the "Get IT help" path to the page's calls to action.
+      it_related: false
+      faq: []
+      proofs: []
+      case_studies: []
   # Default share image for Open Graph and Twitter cards on every page.
   # A page can set its own `image` in front matter to override it.
   - scope:

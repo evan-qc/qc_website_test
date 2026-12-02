@@ -1703,9 +1703,36 @@ textarea {
     margin-bottom: 1.5rem;
 }
 
+/* Phones: link columns two-up so the footer stays short; the brand block
+   and the contact column (long email address) keep the full width.
+   Tablets: brand on its own row, four link columns under it.
+   Desktop: brand plus four columns (Quantify, Services, More, Contact). */
+@media (max-width: 767px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1.25rem;
+    }
+    .footer-brand,
+    .footer-contact {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (min-width: 768px) {
     .footer-grid {
-        grid-template-columns: 2fr 1fr 1fr 1fr;
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 2fr repeat(4, 1fr);
+    }
+    .footer-brand {
+        grid-column: auto;
     }
 }
 
@@ -2112,13 +2139,15 @@ textarea {
     color: var(--brand-amber);
 }
 
-.hero .btn-ghost {
+.hero .btn-ghost,
+.cta-banner .btn-ghost {
     color: var(--brand-white);
     border-color: rgba(255, 255, 255, 0.55);
 }
 
 @media (hover: hover) {
-    .hero .btn-ghost:hover {
+    .hero .btn-ghost:hover,
+    .cta-banner .btn-ghost:hover {
         color: var(--brand-white);
         border-color: var(--brand-white);
         background: rgba(255, 255, 255, 0.12);
@@ -2851,6 +2880,13 @@ textarea {
 
 .capability-tile-proofs-label {
     color: var(--text-secondary);
+}
+
+/* A second block ("Learn more" after "See it in action") stacks right under
+   the first; only the first is pushed to the bottom of the tile. */
+.capability-tile-proofs + .capability-tile-proofs {
+    margin-top: 0;
+    padding-top: 0.6rem;
 }
 
 /* Lifted above the stretched tile link so each proof is its own target. */
@@ -3838,3 +3874,39 @@ html:not([data-js]) .audience-switch {
     border-top: 1px solid var(--border-soft);
     color: var(--text-secondary);
 }
+
+/* =========================================================
+   Service pages (_layouts/service.html) and the links into them
+   ========================================================= */
+
+/* "How it starts", under the What's included list. */
+.service-subhead {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Starting price. Renders only when the page sets price_from. */
+.service-price {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-heading);
+}
+
+/* Calls to action on the closing banner: centred, like the banner copy. */
+.service-cta-row {
+    justify-content: center;
+}
+
+/* what-we-do.html: "Learn more" links to a capability's service pages. */
+.capability-learn {
+    margin-top: 1rem;
+    font-size: 0.92rem;
+}
+
+/* what-we-do.html: the compact "Services for small businesses" index. */
+.service-index-heading {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
