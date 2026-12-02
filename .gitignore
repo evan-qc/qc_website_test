@@ -1,2 +1,12 @@
 _site/
 .jekyll-cache/
+
+# Local builds (Gemfile). GitHub Pages ignores all of this and builds with
+# its own pinned gems, so none of it belongs in the repo.
+.bundle/
+vendor/
+Gemfile.lock
+
+# Working notes for the local search project. Never published: ignored by
+# git here, and Jekyll skips dot-folders anyway.
+.local-seo/
