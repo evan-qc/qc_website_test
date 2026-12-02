@@ -2,6 +2,10 @@
 layout: null
 permalink: /assessment/
 title: Business Systems Assessment
+description: "A free Business Systems Assessment. One phone call, about an hour. Same day, we send back a map of how your systems work today and where they break down. Yours to keep either way."
+# Campaign landing page for outreach traffic, so it stays out of the sitemap.
+# It is still crawlable. Pending Evan's decision (local search ledger).
+sitemap: false
 ---
 {%- comment -%}
   Business Systems Assessment landing page.
@@ -17,11 +21,14 @@ title: Business Systems Assessment
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {%- include environment.html %}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Business Systems Assessment - Quantify</title>
-  <meta name="description" content="A free Business Systems Assessment. One phone call, about an hour. Same day, we send back a map of how your systems work today and where they break down. Yours to keep either way.">
-  <meta name="robots" content="index, follow">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  {%- comment -%} Description, canonical, and share tags come from front matter via jekyll-seo-tag, as on every other page. {%- endcomment %}
+  {% seo title=false %}
+  {%- comment -%} Standalone page, so it carries its own copy of the pre-prod switch in _layouts/default.html. {%- endcomment %}
+  <meta name="robots" content="{% if is_preprod %}noindex, nofollow{% else %}index, follow{% endif %}">
   <link rel="icon" type="image/png" href="{{ '/assets/qc_logo_only_blank_on_trans.png' | relative_url }}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -492,7 +499,7 @@ title: Business Systems Assessment
             btn.disabled = false;
             btn.textContent = 'Apply for a slot';
             var note = form.querySelector('.form-note');
-            note.textContent = "Something went wrong sending that. Please try again, or email hello@quantify-consulting.com.";
+            note.textContent = "Something went wrong sending that. Please try again, or email {{ site.email }}.";
             note.style.color = '#9C5D00';
           });
       });

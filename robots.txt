@@ -1,0 +1,22 @@
+---
+layout: null
+sitemap: false
+permalink: /robots.txt
+---
+{%- include environment.html -%}
+{%- comment -%}
+  Pre-prod (quantify.fyi) blocks everything. Every other build, prod
+  included, allows everything and points at the prod sitemap. No crawler is
+  singled out: blocking OAI-SearchBot, PerplexityBot, ClaudeBot, Googlebot or
+  Bingbot would take us out of that engine's answers. See
+  _includes/environment.html for how pre-prod is detected.
+{%- endcomment -%}
+{%- if is_preprod %}
+User-agent: *
+Disallow: /
+{%- else %}
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+{%- endif %}

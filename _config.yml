@@ -1,6 +1,40 @@
 title: Quantify
 description: "Data, systems, finance, and IT help for counties, agencies, nonprofits, and businesses across New York's North Country. Based in Lowville."
-baseurl: ""   # served at the root of the custom domain (quantify.fyi)
+baseurl: ""   # served at the root of whichever custom domain the repo's CNAME names
+
+# ---------------------------------------------------------------------------
+# Canonical address. Always the production domain, on both sites: canonical
+# tags, the sitemap, Open Graph, and structured data all point here, so
+# search engines credit prod even for a page they happened to find on
+# pre-prod. This file is copied to prod unchanged, so nothing in it may be
+# environment-specific. What differs between the two sites (noindex,
+# robots.txt) is switched by the domain GitHub Pages builds for: see
+# _includes/environment.html.
+# ---------------------------------------------------------------------------
+url: "https://quantify-consulting.com"
+
+# Both on the GitHub Pages allow list.
+#   jekyll-sitemap  /sitemap.xml. Honors `sitemap: false` in front matter.
+#   jekyll-seo-tag  canonical, meta description, Open Graph and Twitter tags
+#                   ({% seo title=false %} in the layouts; we keep our own
+#                   <title>).
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+# Brand logo for the structured data jekyll-seo-tag emits.
+logo: "/assets/qc_logo_black_on_transparent.png"
+
+# Not part of the site. tools/ holds the map generator script; without this
+# it would be served publicly at /tools/build_map.py. Setting `exclude`
+# replaces Jekyll's built-in list, so the local-build files (Gemfile) are
+# repeated here.
+exclude:
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
 
 # ---------------------------------------------------------------------------
 # Contact and org details.
@@ -53,7 +87,8 @@ clarity_id: "zg7h2rz4x8"
 # organization and role to this URL (a Zapier "Catch Hook" that writes to
 # Airtable). Leave it "" and the form is skipped: the page offers the PDF as
 # a plain download instead, so nobody types an email into a form that goes
-# nowhere. Set it separately in each repo; pre-prod can point at a test Zap.
+# nowhere. This file is identical in pre-prod and prod, so both sites post to
+# the same Zap: a test submission on quantify.fyi lands in the real lead table.
 # ---------------------------------------------------------------------------
 lead_webhook_url: "https://hooks.zapier.com/hooks/catch/21697097/45asvzb/"
 
@@ -76,3 +111,9 @@ defaults:
       # renumbering the others. Unranked studies fall back to 9999 (last).
       rank: 9999
       capabilities: []  # keeps capability filtering safe when none are tagged
+  # Default share image for Open Graph and Twitter cards on every page.
+  # A page can set its own `image` in front matter to override it.
+  - scope:
+      path: ""
+    values:
+      image: "/assets/qc_logo_black_on_transparent.png"
