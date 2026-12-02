@@ -8,7 +8,7 @@ active_nav: none
 # Bump this by hand when the policy text changes, and only then. It is
 # deliberately not {{ site.time }}: a build should not be able to claim the
 # policy was revised on a day nobody touched it.
-updated: "November 2026"
+updated: "December 2026"
 ---
 {%- comment -%}
   This page describes what the site actually does, and every claim in it is
@@ -19,7 +19,9 @@ updated: "November 2026"
        automatically when google_analytics_id or clarity_id is set in
        _config.yml (see _includes/analytics-head.html). With both empty the
        page says there is no analytics, which is then true. Adding any other
-       tracking script means editing this page by hand.
+       tracking script means editing this page by hand. The click events and
+       the first-page-of-visit value in session storage (lead_source_page)
+       are described in the Analytics section.
     2. The Google Fonts paragraph names /assessment/ because that is the only
        page requesting fonts.googleapis.com. Grep before trusting it.
     3. The video paragraph covers the YouTube embed in the North Country
@@ -66,6 +68,7 @@ updated: "November 2026"
         {%- if clarity_on %}
         <p>We also use <a href="https://privacy.microsoft.com/privacystatement">Microsoft Clarity</a>, which records how visitors scroll, click, and move through our pages so we can find what is confusing. Clarity masks what you type into form fields, and it sets cookies of its own.</p>
         {%- endif %}
+        <p>When you call us, or click through to book a session or ask for IT help, we record that click along with the first page you opened on this visit, so we can see which pages lead people to get in touch. That first page is kept in your browser's session storage, which clears when you close the tab.</p>
         <p>To opt out, block cookies for this site in your browser settings or use a content blocker.{% if ga_on %} Google also offers an <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>.{% endif %}</p>
         {%- endif %}
 

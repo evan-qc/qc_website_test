@@ -1,9 +1,18 @@
-<!-- Email, from _config.yml. Used by the homepage closing CTA and
-     get-started.html. We publish no phone number, so email is the one
-     direct line. Pass class="..." to add a modifier (e.g. direct-contact--on-dark). -->
+<!-- Email and phone, from _config.yml. Used by the homepage closing CTA and
+     get-started.html. Each line renders only while its value is set: email
+     first, then the phone as a tel: link. Pass class="..." to add a
+     modifier (e.g. direct-contact--on-dark). -->
 <ul class="direct-contact{% if include.class %} {{ include.class }}{% endif %}">
     <li>
         <span class="direct-contact-label">Email</span>
         <a href="mailto:{{ site.email }}">{{ site.email }}</a>
     </li>
+    {%- comment -%} An explicit param, so the nested include does not inherit this include's `class` (Jekyll 3 passes a parent's params to a param-less nested include). {%- endcomment %}
+    {%- capture phone_link %}{% include phone-link.html text=site.phone %}{% endcapture %}
+    {%- if phone_link != "" %}
+    <li>
+        <span class="direct-contact-label">Phone</span>
+        {{ phone_link }}
+    </li>
+    {%- endif %}
 </ul>

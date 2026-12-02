@@ -15,7 +15,21 @@
        audience_selected   audience, method        popup | popup_skip |
                                                    popup_dismiss | switcher | link
        cta_click           link_text, link_url,    any click to the Let's Talk page
-                           page_path
+                           page_path,              (except the tracked links below)
+                           lead_source_page
+       phone_click         link_text, page_path,   any tel: link
+                           lead_source_page
+       booking_click       link_text, link_url,    a link marked data-track="booking"
+                           page_path,              (booking_url, _includes/booking-link.html)
+                           lead_source_page
+       it_help_click       link_text, link_url,    a link marked data-track="it_help"
+                           page_path,              (it_help_url, _includes/it-help-link.html)
+                           lead_source_page
+     page_path is the page the click happened on. lead_source_page is the
+     first page of the visit (kept in sessionStorage for this tab only, see
+     privacy.html), so a call made from the Let's Talk page still credits
+     the service or town page that brought the visitor in. It falls back to
+     page_path when storage is blocked.
      The audience is also set as the GA4 user property `audience` and the
      Clarity tag `audience`, so every page view can be split by it. -->
 <script>
@@ -89,15 +103,41 @@ if (window.qcAudience.value) clarity('set', 'audience', window.qcAudience.value)
         window.qcTrack('audience_selected', { audience: window.qcAudience.value, method: 'link' });
     }
 
-    // Every click through to the Let's Talk page, wherever it sits.
+    // First page of this visit, for lead_source_page. Session storage, so
+    // it lasts for this tab only and resets on the next visit. Only kept
+    // while an analytics tool is on, since nothing else reads it (and the
+    // privacy policy describes it only in its analytics section).
+    var LANDING_KEY = 'qc_landing_page';
+    var landing = window.location.pathname;
+    if (typeof window.gtag === 'function' || typeof window.clarity === 'function') {
+        try {
+            var seen = sessionStorage.getItem(LANDING_KEY);
+            if (seen) { landing = seen; } else { sessionStorage.setItem(LANDING_KEY, landing); }
+        } catch (e) { /* storage blocked: the current page stands in */ }
+    }
+
+    // Lead clicks: phone, booking, IT help, and every click through to the
+    // Let's Talk page, wherever it sits. One event per click.
     document.addEventListener('click', function (e) {
         var link = e.target.closest && e.target.closest('a[href]');
-        if (!link || link.getAttribute('href').indexOf('get-started') === -1) return;
-        window.qcTrack('cta_click', {
-            link_text: (link.textContent || '').trim().slice(0, 100),
-            link_url: link.getAttribute('href'),
-            page_path: window.location.pathname
-        });
+        if (!link) return;
+        var href = link.getAttribute('href');
+        var params = {
+            link_text: (link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 100),
+            page_path: window.location.pathname,
+            lead_source_page: landing
+        };
+        var marked = link.getAttribute('data-track');
+
+        if (href.indexOf('tel:') === 0) {
+            window.qcTrack('phone_click', params);
+        } else if (marked === 'booking' || marked === 'it_help') {
+            params.link_url = href;
+            window.qcTrack(marked + '_click', params);
+        } else if (href.indexOf('get-started') !== -1) {
+            params.link_url = href;
+            window.qcTrack('cta_click', params);
+        }
     });
 })();
 </script>

@@ -1,0 +1,16 @@
+{%- comment -%}
+  The "Get IT help" path, from `it_help_url` and `it_help_promise` in
+  _config.yml. The link renders nothing while it_help_url is empty. The
+  promise line renders only when it_help_promise is set (empty today: we
+  promise no SLA). Tracked as it_help_click.
+
+  Params (all optional):
+    class   classes for the <a>, e.g. "btn btn-primary"
+    text    link text. Default "Get IT help".
+{%- endcomment -%}
+{%- if site.it_help_url and site.it_help_url != "" -%}
+<a href="{{ site.it_help_url | relative_url }}" data-track="it_help"{% if include.class %} class="{{ include.class }}"{% endif %}>{{ include.text | default: "Get IT help" }}</a>
+{%- if site.it_help_promise and site.it_help_promise != "" %}
+<p class="it-help-promise">{{ site.it_help_promise }}</p>
+{%- endif -%}
+{%- endif -%}

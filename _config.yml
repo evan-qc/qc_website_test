@@ -50,8 +50,44 @@ address_region: "NY"
 address_postal: "13367"
 linkedin_url: "https://www.linkedin.com/company/quantify-consulting-llc"
 
-# No phone number. We do not publish one anywhere on the site: no tel: or
-# sms: links, no telephone field in structured data. Email is the direct line.
+# Phone. Published site-wide: the header (click-to-call on phones), the
+# footer, the contact blocks, service and town pages, and the `telephone`
+# field in structured data. `phone` is the display format; use exactly this
+# format on the Google Business Profile and every listing, so they match the
+# site. `phone_e164` feeds tel: links and schema. Empty either one and every
+# phone element disappears.
+phone: "(315) 486-3742"
+phone_e164: "+13154863742"
+
+# ---------------------------------------------------------------------------
+# Front doors. Each element hides itself while its value is "".
+#
+#   booking_url      Self-serve booking page for the free session. Empty
+#                    today: the free session runs through the form on
+#                    /get-started.html, which is the booking path.
+#   it_help_url      Where "Get IT help" goes. Today, the same form.
+#   it_help_promise  Reply promise shown beside "Get IT help", e.g. "Same
+#                    business day". Empty on purpose: we promise no SLA. Set
+#                    it only to a promise we keep every single time.
+# ---------------------------------------------------------------------------
+booking_url: ""
+it_help_url: "/get-started.html#contact-form"
+it_help_promise: ""
+
+# ---------------------------------------------------------------------------
+# Public profiles. Every non-empty one is listed in structured data
+# (`sameAs`, _includes/schema-org.html), with linkedin_url above.
+#
+#   google_business_url  The public Google Business Profile listing. This is
+#                        the cid of the profile (the `fid` in the owner
+#                        dashboard), so it survives a name change.
+#   google_review_url    The profile's "Ask for reviews" link. Powers the
+#                        "Review us on Google" link in the footer.
+#   zapier_partner_url   Zapier Partner Directory listing.
+# ---------------------------------------------------------------------------
+google_business_url: "https://maps.google.com/?cid=2770038246333315666"
+google_review_url: "https://g.page/r/CVJ68dYbJ3EmEAI/review"
+zapier_partner_url: "https://zapier.com/partnerdirectory/partner/quantify-consulting"
 
 # ---------------------------------------------------------------------------
 # Consulting-firm delivery capacity.

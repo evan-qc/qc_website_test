@@ -14,15 +14,57 @@ active_nav: talk
     </div>
 </section>
 
+<!-- Two front doors. Small and urgent IT requests on one side, bigger
+     projects (the free session) on the other, so nobody with a locked-out
+     laptop reads about $10,000 engagements first. Both currently lead to the
+     same form below: it_help_url and booking_url in _config.yml decide where
+     each button goes, and either door's extras hide while their values are
+     empty. The 48-hour reply line belongs to the free-session door only. -->
+<section class="section section-tight">
+    <div class="container">
+        <div class="section-heading">
+            <h2>What do you need?</h2>
+        </div>
+        <div class="front-doors">
+            {%- capture it_help_link %}{% include it-help-link.html class="btn btn-primary" %}{% endcapture %}
+            {%- if it_help_link != "" %}
+            <div class="value-block front-door">
+                <span class="eyebrow">Something broken?</span>
+                <h3>Get IT help</h3>
+                <p>Locked out, email down, a computer acting up, or a quick fix you need handled. Call us, or tell us what's wrong in the form below.</p>
+                <div class="hero-cta-row">
+                    {{ it_help_link }}
+                    {% include phone-link.html class="btn btn-ghost" %}
+                </div>
+            </div>
+            {%- endif %}
+            <div class="value-block front-door">
+                <span class="eyebrow">Planning something bigger?</span>
+                <h3>Book a free session</h3>
+                <p>New systems, reporting, automation, or a project with some size to it. One free hour on where the pain is, then a written assessment you keep. We respond within 48 hours.</p>
+                <div class="hero-cta-row">
+                    {%- capture booking_link %}{% include booking-link.html class="btn btn-amber" %}{% endcapture %}
+                    {%- if booking_link != "" %}
+                    {{ booking_link }}
+                    <a href="#contact-form" class="btn btn-ghost">Or use the form</a>
+                    {%- else %}
+                    <a href="#contact-form" class="btn btn-amber">Book a free session</a>
+                    {%- endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Form + contact -->
-<section class="section">
+<section class="section" id="contact-form">
     <div class="container">
         <div class="two-col two-col--lopsided">
             <div>
                 <div class="section-heading">
                     <h2>Tell us a bit about you</h2>
                 </div>
-                <p>We respond within 48 hours.</p>
+                <p>One form for both. Tell us whether it's IT help or a bigger project.</p>
 
                 <div class="contact-direct">
                     <h3>Rather not fill in a form?</h3>
@@ -38,7 +80,7 @@ active_nav: talk
                     </address>
 
                     <h3>Where we work</h3>
-                    <p class="muted">The North Country: Oneida, Oswego, Herkimer, Lewis, Jefferson, St. Lawrence, Hamilton, and Franklin counties.</p>
+                    <p class="muted">The North Country: {{ site.data.service_area.counties | array_to_sentence_string }} counties.</p>
                 </div>
             </div>
             <div>
@@ -139,7 +181,8 @@ active_nav: talk
         </div>
         <div class="section-footnote">
             <h3>Still have questions?</h3>
-            <p class="muted">Email us at <a href="mailto:{{ site.email }}">{{ site.email }}</a>. We respond within 48 hours.</p>
+            {%- capture faq_phone %}{% include phone-link.html %}{% endcapture %}
+            <p class="muted">Email us at <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if faq_phone != "" %} or call {{ faq_phone }}{% endif %}.</p>
         </div>
     </div>
 </section>

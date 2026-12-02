@@ -156,7 +156,8 @@ h1, h2, h3, h4, p, li, a {
 .link-btn:focus-visible,
 .faq-item summary:focus-visible,
 a.pillar-link:focus-visible,
-.card-link:focus-visible {
+.card-link:focus-visible,
+.site-header-phone:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
@@ -206,6 +207,54 @@ a.pillar-link:focus-visible,
 
 .site-logo:hover {
     border-bottom: none;
+}
+
+/* ---------- Click-to-call (header) ----------
+   Phones: a 48px phone icon pushed right, beside the menu button. Desktop:
+   the icon plus the number, ahead of the nav. margin-left: auto takes up
+   the slack, so the logo stays left and the rest sits right. */
+.site-header-phone {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    border-bottom: none;
+    border-radius: var(--radius-md);
+}
+
+.site-header-phone svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* The menu button and the nav also push right with margin-left: auto. With
+   the phone present it takes that job alone, so it sits against them
+   instead of floating in the split space. */
+.site-header-phone ~ .nav-toggle,
+.site-header-phone ~ .site-nav {
+    margin-left: 0;
+}
+
+/* Icon only on phones; the aria-label carries the number. */
+.site-header-phone-number {
+    display: none;
+}
+
+@media (hover: hover) {
+    .site-header-phone:hover {
+        color: var(--accent);
+        border-bottom: none;
+    }
 }
 
 /* ---------- Hamburger toggle (mobile only) ---------- */
@@ -489,6 +538,18 @@ a.pillar-link:focus-visible,
     .site-nav .cta {
         margin-top: 0;
         margin-left: 0.5rem;
+    }
+
+    /* The number appears once there is room for it next to the nav. */
+    .site-header-phone {
+        min-width: 0;
+        padding: 0 0.25rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .site-header-phone-number {
+        display: inline;
     }
 }
 
@@ -3116,7 +3177,52 @@ textarea {
     margin-top: 0.5rem;
 }
 
-/* ---------- Direct contact (email) ---------- */
+/* get-started.html: the two front doors (IT help, free session). Reuses
+   .value-block for the card; this only lays the pair out and keeps the
+   buttons at the bottom of each card. */
+.front-doors {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .front-doors {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+}
+
+.front-doors .value-block + .value-block {
+    margin-top: 0;
+}
+
+.front-door {
+    display: flex;
+    flex-direction: column;
+}
+
+.front-door .eyebrow {
+    margin-bottom: 0.35rem;
+}
+
+.front-door .hero-cta-row {
+    margin-top: auto;
+    padding-top: 1.25rem;
+}
+
+/* "Get IT help" reply promise, when it_help_promise is set. */
+.it-help-promise {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+/* The form section is a jump target (#contact-form); clear the sticky
+   header. */
+#contact-form {
+    scroll-margin-top: 90px;
+}
+
+/* ---------- Direct contact (email + phone) ---------- */
 .direct-contact {
     list-style: none;
     display: flex;

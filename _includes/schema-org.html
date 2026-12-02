@@ -1,0 +1,52 @@
+{%- comment -%}
+  ProfessionalService structured data for Quantify, built entirely from
+  _config.yml and _data/service_area.yml. Nothing is typed in here, so a
+  change to the address, phone, or profiles updates it automatically.
+
+  Output on the homepage and every town page: the layout includes it when a
+  page sets `schema_org: true` in front matter. Service pages point their
+  `provider` at the @id below rather than repeating this block.
+
+  Optional values (telephone, each sameAs profile) are left out entirely
+  while empty, and every value goes through jsonify, so the JSON stays
+  valid whatever is set. `name` matches the Google Business Profile.
+{%- endcomment -%}
+{%- assign same_as = "" | split: "" -%}
+{%- if site.linkedin_url and site.linkedin_url != "" %}{% assign same_as = same_as | push: site.linkedin_url %}{% endif -%}
+{%- if site.zapier_partner_url and site.zapier_partner_url != "" %}{% assign same_as = same_as | push: site.zapier_partner_url %}{% endif -%}
+{%- if site.google_business_url and site.google_business_url != "" %}{% assign same_as = same_as | push: site.google_business_url %}{% endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": {{ '/#organization' | absolute_url | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "legalName": "Quantify Consulting LLC",
+  "description": {{ site.description | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "logo": {{ site.logo | absolute_url | jsonify }},
+  "image": {{ site.logo | absolute_url | jsonify }},
+  "email": {{ site.email | jsonify }},
+  {%- if site.phone_e164 and site.phone_e164 != "" %}
+  "telephone": {{ site.phone_e164 | jsonify }},
+  {%- endif %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ site.address_street | jsonify }},
+    "addressLocality": {{ site.address_locality | jsonify }},
+    "addressRegion": {{ site.address_region | jsonify }},
+    "postalCode": {{ site.address_postal | jsonify }},
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {%- for county in site.data.service_area.counties %}
+    {
+      "@type": "AdministrativeArea",
+      "name": {{ county | append: " County, New York" | jsonify }},
+      "containedInPlace": { "@type": "State", "name": "New York" }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "sameAs": {{ same_as | jsonify }}
+}
+</script>

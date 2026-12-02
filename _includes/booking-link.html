@@ -1,0 +1,12 @@
+{%- comment -%}
+  Self-serve booking link for the free session, from `booking_url` in
+  _config.yml. Renders nothing while it is empty (today: the free session
+  runs through the form on /get-started.html). Tracked as booking_click.
+
+  Params (all optional):
+    class   classes for the <a>, e.g. "btn btn-amber"
+    text    link text. Default "Pick a time".
+{%- endcomment -%}
+{%- if site.booking_url and site.booking_url != "" -%}
+<a href="{{ site.booking_url | relative_url }}" data-track="booking"{% if include.class %} class="{{ include.class }}"{% endif %}>{{ include.text | default: "Pick a time" }}</a>
+{%- endif -%}

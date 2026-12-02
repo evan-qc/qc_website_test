@@ -1,0 +1,28 @@
+# Where we work. One source for the footer, get-started.html, and the
+# `areaServed` list in structured data (_includes/schema-org.html).
+#
+# counties  The eight North Country counties, in display order. Written
+#           without "County"; templates add it where needed.
+# towns     The footer's "Serving ..." line, in display order.
+counties:
+  - Oneida
+  - Oswego
+  - Herkimer
+  - Lewis
+  - Jefferson
+  - St. Lawrence
+  - Hamilton
+  - Franklin
+
+towns:
+  - name: Watertown
+  - name: Utica
+  - name: Rome
+  - name: Oswego
+  - name: Ogdensburg
+  - name: Potsdam
+  - name: Canton
+  - name: Malone
+  - name: Herkimer
+  - name: Old Forge
+  - name: Lowville
