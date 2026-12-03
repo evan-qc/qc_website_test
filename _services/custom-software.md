@@ -15,24 +15,50 @@ included:
   - "Screens your team can use on a phone in a truck"
   - "Intake, scheduling, projects, invoicing, and reporting in one connected place"
   - "Custom code on modern cloud infrastructure, when a platform like Airtable isn't enough"
-entry_offer: "Foundations: a short first engagement that maps how your work runs today, ranks what to fix, and designs the first build. It keeps the first commitment small."
-# TODO(specificity): a starting price for Foundations, once set (ledger Q6).
-price_from: ""
+entry_offer: "Foundations: a short first engagement that maps how your work runs today, ranks what to fix, and designs the first build. It runs $2,500 to $4,000, credited toward the build."
+# Packages, prices, and promises approved by Evan word for word (December
+# 2026 packages and pricing brief). Never round, reword, or add a number.
+packages:
+  - name: "Free First Session"
+    kind: "First step"
+    includes: "One hour on where the pain is, then a written assessment you keep."
+    price: "Free"
+  - name: "Foundations"
+    kind: "Project"
+    includes: "Maps how the work runs today, ranks what to fix, and designs the first build."
+    price: "$2,500 to $4,000, credited toward the build"
+    price_min: 2500
+    price_max: 4000
+  - name: "Core Business Platform"
+    kind: "Project"
+    includes: "The build."
+    price: "Typically $10,000 to $25,000"
+    price_min: 10000
+    price_max: 25000
+  - name: "Care & Improve"
+    kind: "Optional add-on"
+    includes: "Monthly support and small improvements after launch."
+    price: "$250 to $1,000 per month"
+    price_min: 250
+    price_max: 1000
+    price_unit: "per month"
+promises: [fixed-price, no-contracts, proposal, you-own-it, insured]
 proofs:
   - cap: custom-apps
 case_studies: [commercial-food-sanitation-core-business-platform, lewis-county-building-codes-inspection-app, nch-case-study]
 faq:
   - question: "What does it cost?"
-    answer: "It depends on scope. We'll give you a number before you commit to anything, and we'd rather build something small that works than something large that stalls."
+    answer: "Foundations runs $2,500 to $4,000, credited toward the build if you go ahead. A Core Business Platform build is typically $10,000 to $25,000. You'll have a fixed, written price before any work starts."
   - question: "Why not just buy off-the-shelf software?"
     answer: "Sometimes you should, and we'll say so. But there's a big gap between a spreadsheet that has stopped coping and enterprise software that costs six figures and takes eighteen months. We build in that gap."
   - question: "How long does it take?"
     answer: "Most of what we deliver is live in weeks rather than quarters."
   - question: "What do you build on?"
     answer: "Usually Airtable. When a business outgrows what a platform like that can do, we build on modern cloud infrastructure, and we scope it small and honestly to start."
-  # TODO(specificity): who owns the system and the data when the engagement ends, once we put it in writing.
+  - question: "Who owns it?"
+    answer: "You do. You own everything we build: your website, your data, your accounts."
   - question: "What happens after it's built?"
-    answer: "Some clients want us gone once it works. Others keep us on to run and improve it. We'll tell you honestly which one you are."
+    answer: "Some clients want us gone once it works. Others keep us on to run and improve it with Care & Improve, at $250 to $1,000 per month, month to month. We'll tell you honestly which one you are."
 next_step:
   heading: "What clients do next"
   body: "Once the work runs in one system, the numbers come almost for free. Most clients add automation and reporting on top, and the system becomes what we call a Core Business Platform."

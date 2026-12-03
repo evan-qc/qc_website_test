@@ -17,7 +17,7 @@ case_studies:
   - christian-community-center-rental-automation
   - lewis-county-legislative-resolution-workflow
 testimonial: testimonial
-services: [it-support, bookkeeping, quickbooks, website-design, custom-software, airtable-zapier, microsoft-365, cybersecurity]
+services: [it-support, bookkeeping, quickbooks, website-design, custom-software, airtable-zapier, google-workspace, cybersecurity]
 ---
 ## Lowville is home
 
