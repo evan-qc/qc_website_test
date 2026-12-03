@@ -5,9 +5,10 @@ seo_title: "What Goes Into the Cost of a Small-Business Website | Quantify"
 description: "What drives the cost of a small-business website in the North Country: pages, design, content, features, and upkeep. Plus the questions to ask first."
 summary: "What actually drives the price, what you pay for after launch, and the questions to ask before you hire anyone."
 services: [website-design]
-# TODO(guide): add our real price range and care plan price once set
-# (ledger Q6), and consider retitling to "What a small-business website
-# costs in the North Country" then.
+# Our prices ("What Quantify charges") are approved by Evan word for word
+# (December 2026). Keep them in step with _services/website-design.md.
+# TODO(guide): consider retitling to "What a small-business website costs
+# in the North Country" now that our prices are published.
 ---
 Ask five people what a website costs and you'll get five numbers, because "a website" can mean a single page or a small software project. Here's what actually moves the price, so you can compare quotes on the same terms.
 
@@ -36,3 +37,13 @@ Ask five people what a website costs and you'll get five numbers, because "a web
 ## A site can do more than sit there
 
 The best small-business sites are the front door to a process. [Christian Community Center](/case-studies/christian-community-center-rental-automation/)'s site in Turin shows renters the open dates, tied to an automation that handles approvals, payment texts, and access codes on its own.
+
+## What Quantify charges
+
+- **Website Review:** free. A 15-minute video review of your current site and Google listing.
+- **Starter Site:** $1,000 to $2,000. Up to 5 pages, built for phones, a contact form, and Google Business Profile setup.
+- **Business Site:** $2,000 to $4,500. Up to 15 pages, booking or quote forms, help with the writing, and local search setup.
+- **Site + System:** usually part of a $10,000 to $25,000 project. A website whose forms feed one platform that runs the work.
+- **Website Care:** $50 to $100 per month, optional. Updates, backups, and small edits.
+
+More on [website design](/website-design/).

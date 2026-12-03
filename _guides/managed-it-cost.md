@@ -5,9 +5,10 @@ seo_title: "What Goes Into the Cost of Managed IT for a Small Office | Quantify"
 description: "What drives the cost of managed IT for a 5 to 20 person office: people, devices, coverage, and what is billed separately. Plus the questions to ask."
 summary: "What moves the monthly price, what usually costs extra, and the questions to ask any IT provider before you sign."
 services: [it-support, cybersecurity]
-# TODO(guide): add our real monthly pricing, what the plan includes, and
-# contract terms once set (ledger Q6, Q7), and consider retitling to "What
-# managed IT costs for a 5 to 20 person office" then.
+# Our prices ("What Quantify charges") are approved by Evan word for word
+# (December 2026). Keep them in step with _services/it-support.md.
+# TODO(guide): consider retitling to "What managed IT costs for a 5 to 20
+# person office" now that our prices are published.
 ---
 Managed IT means paying someone a regular fee to look after your technology, instead of calling a computer person when something breaks. For a 5 to 20 person office, the monthly price depends on a handful of things. Know them, and quotes get much easier to compare.
 
@@ -37,3 +38,12 @@ Managed IT means paying someone a regular fee to look after your technology, ins
 ## Where to start
 
 Start with a checkup: a look at what you're running and what to fix first. It gives you something concrete to compare quotes against, and it's useful even if you never sign a monthly plan. For security specifically, see [the cyber insurance questionnaire, answered](/guides/cyber-insurance-questionnaire/).
+
+## What Quantify charges
+
+- **IT Checkup:** free, for up to 15 devices.
+- **Help Desk:** $100 to $125 per user per month.
+- **Fully Managed:** $150 to $200 per user per month.
+- **IT Director on Call:** $500 to $1,000 per month.
+
+A 10-person office on Fully Managed pays about $1,500 to $2,000 a month. More on [IT support](/it-support/).

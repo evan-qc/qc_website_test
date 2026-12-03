@@ -9,8 +9,8 @@ services: [cybersecurity, it-support]
 # on North Country renewals, our assessment fee and timeline, and a client
 # example we have permission to describe (ledger Q6, Q8).
 links:
-  - label: "Microsoft 365 or Google Workspace"
-    url: "/guides/microsoft-365-or-google-workspace/"
+  - label: "Moving to Google Workspace"
+    url: "/guides/moving-to-google-workspace/"
 ---
 The cyber insurance application used to be a page. Now it's a questionnaire full of acronyms, and a lot of small organizations answer it by guessing. That's risky in both directions: answer "no" and the premium jumps, answer "yes" when it isn't true and you may have a problem at claim time.
 

@@ -5,9 +5,10 @@ seo_title: "QuickBooks Cleanup: Signs You Need One and What It Takes | Quantify"
 description: "Eight signs your QuickBooks file needs a cleanup, what a cleanup actually involves, and how to keep the books clean once they are."
 summary: "Eight signs your QuickBooks file needs a cleanup, what the work actually involves, and how to keep it clean afterwards."
 services: [quickbooks, bookkeeping]
-# TODO(guide): retool once we have them: our cleanup price range and what
-# drives it, a typical timeline, the QuickBooks versions we support, and the
-# monthly bookkeeping price (ledger Q6, Q7).
+# Our prices ("What Quantify charges") are approved by Evan word for word
+# (December 2026). Keep them in step with _services/quickbooks.md.
+# TODO(guide): retool once we have them: a typical cleanup timeline, and
+# whether we support QuickBooks Desktop beyond moving it to Online.
 links:
   - label: "Reporting and analytics"
     url: "/data-analytics.html"
@@ -46,3 +47,13 @@ A cleanup only lasts if the way information gets into QuickBooks changes too:
 - **Use bank rules** for the transactions that repeat.
 - **Enter things once.** When a new job is typed into a notebook, a spreadsheet, and then QuickBooks, mistakes are guaranteed. [North Country Handymen](/case-studies/nch-case-study/)'s intake form now puts each new job into QuickBooks and four other places at once.
 - **Decide who owns it.** Someone on your team, or a bookkeeper. Not "whoever has time."
+
+## What Quantify charges
+
+- **Books Checkup:** free.
+- **QuickBooks Cleanup:** a flat quote after the checkup.
+- **Desktop to Online Move:** $750 to $2,500 for most moves.
+- **QuickBooks Setup:** $300 to $750.
+- **Connected QuickBooks:** usually part of a $10,000 to $25,000 project.
+
+More on [QuickBooks help](/quickbooks/).
