@@ -13,7 +13,11 @@
      public and private. A tile shows for every audience whose list names
      it (data-aud), and --order-<audience> carries its position in that list
      for the CSS `order` rules in shared.css. A capability in no list stays
-     off the homepage and lives on what-we-do.html only. -->
+     off the homepage and lives on what-we-do.html only.
+
+     "Learn more" links go to the capability's front-door service pages
+     (`pages` in _data/capabilities.yml), lifted above the stretched link
+     like the proof links. -->
 {%- assign lists = site.data.home.capability_tiles %}
 {%- assign tile_auds = "default,public,private" | split: "," %}
 <ul class="capability-tiles">
@@ -35,6 +39,13 @@
             {%- for proof in cap.tile_proofs %}
             <a class="capability-tile-proof" href="{{ proof.url | relative_url }}">{{ proof.name }}&nbsp;→</a>
             {%- endfor %}
+        </div>
+        {%- endif %}
+        {%- capture tile_learn %}{% include service-links.html pages=cap.pages class="capability-tile-proof" suffix="&nbsp;→" sep=" " %}{% endcapture %}
+        {%- if tile_learn != "" %}
+        <div class="capability-tile-proofs">
+            <span class="capability-tile-proofs-label">Learn more:</span>
+            {{ tile_learn }}
         </div>
         {%- endif %}
     </li>

@@ -1,10 +1,20 @@
-# After every GitHub Pages build, check that https://quantify.fyi/ and
-# https://quantify.fyi/index.html serve the same build (the same H1).
+# After every GitHub Pages build, check the live site.
 #
-# The site is served straight from GitHub Pages. GitHub keeps a copy of each
-# page for up to 10 minutes, and there is nothing to purge or configure, so
-# a stale page clears on its own. This check waits out that window and fails
-# only if the two URLs still disagree after it.
+# The same file runs in both repos. SITE comes from the repo's CNAME, so in
+# pre-prod it checks https://quantify.fyi and in prod it checks
+# https://quantify-consulting.com, with nothing to edit when pre-prod is
+# copied over.
+#
+# 1. The root URL and /index.html serve the same build (the same H1).
+#    The site is served straight from GitHub Pages. GitHub keeps a copy of
+#    each page for up to 10 minutes, and there is nothing to purge or
+#    configure, so a stale page clears on its own. This check waits out that
+#    window and fails only if the two URLs still disagree after it.
+#
+# 2. Indexing matches the environment (see _includes/environment.html).
+#    Pre-prod must carry the noindex tag and a robots.txt that disallows
+#    everything. Every other site, prod above all, must carry neither. A
+#    noindexed prod fails this job loudly.
 name: Verify homepage after deploy
 
 on:
@@ -17,9 +27,24 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    env:
-      SITE: https://quantify.fyi
     steps:
+      - name: Read the site address from CNAME
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: CNAME
+          sparse-checkout-cone-mode: false
+
+      - name: Set SITE
+        run: |
+          host=$(tr -d ' \r\n' < CNAME)
+          if [ -z "$host" ]; then
+            echo "::error::CNAME is empty; cannot tell which site to check."
+            exit 1
+          fi
+          echo "HOST=$host" >> "$GITHUB_ENV"
+          echo "SITE=https://$host" >> "$GITHUB_ENV"
+          echo "Checking https://$host"
+
       - name: Root URL and /index.html serve the same H1
         run: |
           for attempt in $(seq 1 13); do
@@ -36,3 +61,28 @@ jobs:
           done
           echo "::error::The root URL and /index.html still serve different builds after 12 minutes."
           exit 1
+
+      - name: Indexing matches the environment
+        run: |
+          home=$(curl -fsS "$SITE/")
+          robots=$(curl -fsS "$SITE/robots.txt")
+          echo "robots.txt:"; echo "$robots"
+
+          noindex=no
+          if echo "$home" | grep -qiE '<meta[^>]+name="robots"[^>]+noindex'; then noindex=yes; fi
+          disallow_all=no
+          if echo "$robots" | grep -qiE '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*$'; then disallow_all=yes; fi
+          echo "homepage noindex: $noindex"
+          echo "robots.txt disallows everything: $disallow_all"
+
+          if [ "$HOST" = "quantify.fyi" ]; then
+            fail=0
+            [ "$noindex" = yes ] || { echo "::error::Pre-prod homepage is missing the noindex tag, so search engines can index quantify.fyi."; fail=1; }
+            [ "$disallow_all" = yes ] || { echo "::error::Pre-prod robots.txt does not disallow everything."; fail=1; }
+            exit $fail
+          else
+            fail=0
+            [ "$noindex" = no ] || { echo "::error::$HOST IS NOINDEXED. The homepage carries a robots noindex tag. Production is invisible to search. Fix _includes/environment.html now."; fail=1; }
+            [ "$disallow_all" = no ] || { echo "::error::$HOST robots.txt DISALLOWS EVERYTHING. Production is blocked from search. Fix robots.txt now."; fail=1; }
+            exit $fail
+          fi

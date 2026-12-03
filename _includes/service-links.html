@@ -1,0 +1,21 @@
+{%- comment -%}
+  Links to front-door service pages, labelled with each page's title.
+  A URL with no published page in the services collection is skipped, so
+  an unpublished page never leaves a dead link behind.
+
+  Params:
+    pages   list of service page URLs, e.g. cap.pages from
+            _data/capabilities.yml (required)
+    class   classes for each <a> (optional)
+    suffix  text after each title, e.g. "&nbsp;→" (optional)
+    sep     text between links (optional, default " · ")
+{%- endcomment -%}
+{%- assign service_links = "" | split: "" -%}
+{%- for url in include.pages -%}
+  {%- assign svc = site.services | where: "url", url | first -%}
+  {%- if svc -%}
+    {%- capture one_link %}<a href="{{ svc.url | relative_url }}"{% if include.class %} class="{{ include.class }}"{% endif %}>{{ svc.title }}{{ include.suffix }}</a>{% endcapture -%}
+    {%- assign service_links = service_links | push: one_link -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- service_links | join: include.sep | default: "" -}}

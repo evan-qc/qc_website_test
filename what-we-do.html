@@ -1,8 +1,8 @@
 ---
 layout: default
 title: What We Do
-seo_title: "What We Do | Quantify"
-description: "Dashboards and reporting, custom applications, automation, FOIL management, managed IT, technology assessments, financial modeling, grant reporting, websites, and custom software. Every capability backed by proof."
+seo_title: "IT, Websites, Custom Software & Data Services in Northern NY | Quantify"
+description: "IT support, cybersecurity, websites, custom software, automation, and dashboards for North Country organizations. Every service backed by proof."
 active_nav: capabilities
 ---
 <!-- Hero -->
@@ -13,6 +13,23 @@ active_nav: capabilities
         <p class="lead">Every capability below points at proof: a project we delivered, with a result you can read, or the person who does the work. Where something is new for us, we say so. If we cannot point at proof, it is not on this page.</p>
     </div>
 </section>
+
+<!-- Services for small businesses: every published front-door service page
+     (_services/), in `rank` order. Compact on purpose: this page stays the
+     hub, and each service page carries the detail. -->
+{%- assign svc_list = site.services | sort: "rank" %}
+{%- if svc_list.size > 0 %}
+<section class="section section-tight section-alt">
+    <div class="container-narrow">
+        <h2 class="service-index-heading">Services for small businesses</h2>
+        <nav class="sector-links" aria-label="Services for small businesses">
+            {%- for svc in svc_list %}
+            <a class="filter-chip" href="{{ svc.url | relative_url }}">{{ svc.title }}</a>
+            {%- endfor %}
+        </nav>
+    </div>
+</section>
+{%- endif %}
 
 <!-- The capabilities, from _data/capabilities.yml -->
 <section class="section">
@@ -51,10 +68,14 @@ active_nav: capabilities
                     {{ cap.proof_note }}
                 </p>
                 {%- endif %}
+                {%- capture section_learn %}{% include service-links.html pages=cap.pages sep=" · " %}{% endcapture %}
+                {%- if section_learn != "" %}
+                <p class="capability-learn"><span class="capability-proof-label">Learn more</span> {{ section_learn }}</p>
+                {%- endif %}
             </div>
         </article>
         {%- endfor %}
-        <p class="capability-also"><strong>Also on the menu: bookkeeping.</strong> For small businesses that want the books kept by the same people who built their systems, we do that too. Ask us.</p>
+        <p class="capability-also"><strong>Also on the menu: bookkeeping.</strong> For small businesses that want the books kept by the same people who built their systems, we do that too. <a href="{{ '/bookkeeping/' | relative_url }}">More on bookkeeping</a>.</p>
     </div>
 </section>
 

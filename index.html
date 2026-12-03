@@ -1,9 +1,10 @@
 ---
 layout: default
-title: Home
-seo_title: "Quantify | Tech, Data & Systems Help for the North Country"
-description: "Data, systems, finance, and IT help for counties, agencies, nonprofits, and businesses across New York's North Country. Based in Lowville."
+seo_title: "IT, Software & Data Help in Lowville and the North Country | Quantify"
+description: "IT support, custom software, websites, and data help for businesses, nonprofits, and local government in Lowville and New York's North Country."
 active_nav: home
+# ProfessionalService structured data (_includes/schema-org.html).
+schema_org: true
 ---
 {%- assign home = site.data.home -%}
 {%- comment -%}
@@ -28,8 +29,8 @@ active_nav: home
         <div class="home-hero-intro">
             <div data-aud="default">
                 <span class="eyebrow">New York's North Country</span>
-                <h1>We want the North Country to be the best-run region in New York.</h1>
-                <p class="home-hero-sub">Modern systems for every county, town, and business up here, built by people who live down the road.</p>
+                <h1>Next-generation tools for the hardworking organizations of the North Country.</h1>
+                <p class="home-hero-sub">From Lowville to Watertown and everywhere in between: less time and money lost to the back office, and ready for whatever comes next.</p>
                 <p class="lead">We're the systems, data, and IT team most organizations here can't hire full time. We figure out where to start, build it with you, and stay to keep it running.</p>
             </div>
             <div data-aud="public">
@@ -96,6 +97,29 @@ active_nav: home
 
 <!-- 2. Logo marquee -->
 {% include client-logos.html %}
+
+<!-- 2b. Small business services: every published front-door service page
+     (_services/), in `rank` order, for the default and business audiences.
+     The public sector version skips it; those visitors want the capability
+     menu further down. -->
+{%- assign home_services = site.services | sort: "rank" %}
+{%- if home_services.size > 0 %}
+<section class="section section-tight" data-aud="default private" aria-labelledby="home-services-title">
+    <div class="container">
+        <div class="section-heading">
+            <h2 id="home-services-title">Small business services</h2>
+        </div>
+        <ul class="capability-tiles capability-tiles--compact">
+            {%- for svc in home_services %}
+            <li class="capability-tile">
+                <h3><a class="capability-tile-link" href="{{ svc.url | relative_url }}">{{ svc.title }}</a></h3>
+                <p>{{ svc.tile_line | default: svc.lead }}</p>
+            </li>
+            {%- endfor %}
+        </ul>
+    </div>
+</section>
+{%- endif %}
 
 <!-- 3. Team. Same order as about.html: Evan, Allen, Conner. -->
 <section class="section">

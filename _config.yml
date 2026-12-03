@@ -1,6 +1,40 @@
 title: Quantify
 description: "Data, systems, finance, and IT help for counties, agencies, nonprofits, and businesses across New York's North Country. Based in Lowville."
-baseurl: ""   # served at the root of the custom domain (quantify.fyi)
+baseurl: ""   # served at the root of whichever custom domain the repo's CNAME names
+
+# ---------------------------------------------------------------------------
+# Canonical address. Always the production domain, on both sites: canonical
+# tags, the sitemap, Open Graph, and structured data all point here, so
+# search engines credit prod even for a page they happened to find on
+# pre-prod. This file is copied to prod unchanged, so nothing in it may be
+# environment-specific. What differs between the two sites (noindex,
+# robots.txt) is switched by the domain GitHub Pages builds for: see
+# _includes/environment.html.
+# ---------------------------------------------------------------------------
+url: "https://quantify-consulting.com"
+
+# Both on the GitHub Pages allow list.
+#   jekyll-sitemap  /sitemap.xml. Honors `sitemap: false` in front matter.
+#   jekyll-seo-tag  canonical, meta description, Open Graph and Twitter tags
+#                   ({% seo title=false %} in the layouts; we keep our own
+#                   <title>).
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+# Brand logo for the structured data jekyll-seo-tag emits.
+logo: "/assets/qc_logo_black_on_transparent.png"
+
+# Not part of the site. tools/ holds the map generator script; without this
+# it would be served publicly at /tools/build_map.py. Setting `exclude`
+# replaces Jekyll's built-in list, so the local-build files (Gemfile) are
+# repeated here.
+exclude:
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
 
 # ---------------------------------------------------------------------------
 # Contact and org details.
@@ -16,8 +50,49 @@ address_region: "NY"
 address_postal: "13367"
 linkedin_url: "https://www.linkedin.com/company/quantify-consulting-llc"
 
-# No phone number. We do not publish one anywhere on the site: no tel: or
-# sms: links, no telephone field in structured data. Email is the direct line.
+# Phone. Published site-wide: the header (click-to-call on phones), the
+# footer, the contact blocks, service and town pages, and the `telephone`
+# field in structured data. `phone` is the display format; use exactly this
+# format on the Google Business Profile and every listing, so they match the
+# site. `phone_e164` feeds tel: links and schema. Empty either one and every
+# phone element disappears.
+phone: "(315) 486-3742"
+phone_e164: "+13154863742"
+
+# ---------------------------------------------------------------------------
+# Front doors. Each element hides itself while its value is "".
+#
+#   booking_url      Self-serve booking page for the free session. Empty
+#                    today: the free session runs through the form on
+#                    /get-started.html, which is the booking path.
+#   it_help_url      Where "Get IT help" goes. Today, the same form.
+#   it_help_promise  Reply promise shown beside "Get IT help", e.g. "Same
+#                    business day". Empty on purpose: we promise no SLA. Set
+#                    it only to a promise we keep every single time.
+# ---------------------------------------------------------------------------
+booking_url: ""
+it_help_url: "/get-started.html#contact-form"
+it_help_promise: ""
+
+# ---------------------------------------------------------------------------
+# Public profiles. Every non-empty one is listed in structured data
+# (`sameAs`, _includes/schema-org.html), with linkedin_url above.
+#
+#   google_business_url  The public Google Business Profile listing. This is
+#                        the cid of the profile (the `fid` in the owner
+#                        dashboard), so it survives a name change.
+#   google_review_url    The profile's "Ask for reviews" link. Powers the
+#                        "Review us on Google" link in the footer.
+#   zapier_partner_url   Zapier Partner Directory listing.
+#   zapier_partner_tier  Our tier in Zapier's partner program, shown on
+#                        /airtable-zapier/ ("a Zapier Silver Partner").
+#                        Check it against the listing now and then; empty
+#                        drops the tier and keeps the listing line.
+# ---------------------------------------------------------------------------
+google_business_url: "https://maps.google.com/?cid=2770038246333315666"
+google_review_url: "https://g.page/r/CVJ68dYbJ3EmEAI/review"
+zapier_partner_url: "https://zapier.com/partnerdirectory/partner/quantify-consulting"
+zapier_partner_tier: "Silver"
 
 # ---------------------------------------------------------------------------
 # Consulting-firm delivery capacity.
@@ -53,7 +128,8 @@ clarity_id: "zg7h2rz4x8"
 # organization and role to this URL (a Zapier "Catch Hook" that writes to
 # Airtable). Leave it "" and the form is skipped: the page offers the PDF as
 # a plain download instead, so nobody types an email into a form that goes
-# nowhere. Set it separately in each repo; pre-prod can point at a test Zap.
+# nowhere. This file is identical in pre-prod and prod, so both sites post to
+# the same Zap: a test submission on quantify.fyi lands in the real lead table.
 # ---------------------------------------------------------------------------
 lead_webhook_url: "https://hooks.zapier.com/hooks/catch/21697097/45asvzb/"
 
@@ -62,6 +138,21 @@ collections:
   case_studies:
     output: true
     permalink: /case-studies/:name/
+  # Front-door service pages (IT support, websites, QuickBooks, ...), one
+  # file each in _services/, served at the site root: /it-support/.
+  services:
+    output: true
+    permalink: /:name/
+  # Town pages (/lowville/, /watertown/), one file each in _locations/.
+  # Real local content only: see _layouts/location.html.
+  locations:
+    output: true
+    permalink: /:name/
+  # Plain-language guides (/guides/...), one file each in _guides/. The
+  # index is guides.html.
+  guides:
+    output: true
+    permalink: /guides/:name/
 
 # Default layouts per content type
 defaults:
@@ -76,3 +167,63 @@ defaults:
       # renumbering the others. Unranked studies fall back to 9999 (last).
       rank: 9999
       capabilities: []  # keeps capability filtering safe when none are tagged
+      # Service pages this study shows (slugs from _services/), for the
+      # "Related services" links. Empty is safe, like capabilities.
+      services: []
+      # Town the client is in, only where the repo says so (map_pins.yml).
+      # Links to a published town page whose pin_towns include it.
+      location: ""
+      # jekyll-seo-tag calls every collection document a BlogPosting
+      # unless told otherwise. These are pages, not dated posts.
+      seo:
+        type: WebPage
+  - scope:
+      path: ""
+      type: services
+    values:
+      layout: service
+      active_nav: capabilities
+      # `rank` orders the service lists (what-we-do.html, the footer),
+      # lowest first, spaced by 10 like case studies.
+      rank: 9999
+      # Empty hides the price block and the schema `offers`. Never guess.
+      price_from: ""
+      # true adds the "Get IT help" path to the page's calls to action.
+      it_related: false
+      faq: []
+      proofs: []
+      case_studies: []
+      seo:
+        type: WebPage  # not BlogPosting (see case_studies above)
+  - scope:
+      path: ""
+      type: locations
+    values:
+      layout: location
+      active_nav: none
+      # ProfessionalService structured data on every town page.
+      schema_org: true
+      pin_towns: []
+      other_clients: []
+      case_studies: []
+      services: []
+      seo:
+        type: WebPage  # not BlogPosting (see case_studies above)
+  - scope:
+      path: ""
+      type: guides
+    values:
+      layout: guide
+      active_nav: none
+      # Service page slugs this guide supports. The guide links to them, and
+      # each of those service pages lists the guide.
+      services: []
+      rank: 9999
+      seo:
+        type: WebPage  # not BlogPosting (see case_studies above)
+  # Default share image for Open Graph and Twitter cards on every page.
+  # A page can set its own `image` in front matter to override it.
+  - scope:
+      path: ""
+    values:
+      image: "/assets/qc_logo_black_on_transparent.png"

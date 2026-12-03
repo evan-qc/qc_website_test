@@ -1,0 +1,13 @@
+{%- comment -%}
+  The phone number as a tel: link, from _config.yml. Renders nothing unless
+  both `phone` and `phone_e164` are set. Clicks are tracked as phone_click
+  (_includes/analytics-head.html picks up every tel: link).
+
+  Params (all optional):
+    class   classes for the <a>
+    text    link text. Defaults to the display number.
+    label   aria-label, for icon-only or shortened link text
+{%- endcomment -%}
+{%- if site.phone and site.phone != "" and site.phone_e164 and site.phone_e164 != "" -%}
+<a href="tel:{{ site.phone_e164 }}"{% if include.class %} class="{{ include.class }}"{% endif %}{% if include.label %} aria-label="{{ include.label }}"{% endif %}>{{ include.text | default: site.phone }}</a>
+{%- endif -%}

@@ -1,0 +1,11 @@
+{%- comment -%}
+  The towns we serve, from _data/service_area.yml, as "Watertown, Utica,
+  ..., " (each followed by a comma and a space; the caller finishes the
+  sentence). A town whose `page` is a published town page (_locations/)
+  becomes a link; an unpublished or missing page leaves plain text, so a
+  draft town page never leaves a dead link behind.
+{%- endcomment -%}
+{%- for town in site.data.service_area.towns -%}
+  {%- assign town_page = nil -%}
+  {%- if town.page -%}{%- assign town_page = site.locations | where: "url", town.page | first -%}{%- endif -%}
+  {%- if town_page -%}<a href="{{ town.page | relative_url }}">{{ town.name }}</a>{%- else -%}{{ town.name }}{%- endif -%}, {% endfor -%}

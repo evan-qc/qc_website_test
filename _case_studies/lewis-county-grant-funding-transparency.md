@@ -4,6 +4,8 @@ client: "Lewis County Government"
 sector: public
 rank: 30
 capabilities: [grants, dashboards]
+location: "Lowville"
+services: [airtable-zapier]
 summary: "We consolidated 30-plus grant-tracking tables into a single Airtable base and built a public Power BI dashboard that shows residents and legislators exactly how much state and federal funding the county secures, and where every dollar goes."
 description: "How Quantify helped Lewis County's Planning and Community Development team turn 30-plus disconnected grant-tracking tables into one Airtable base and a public Power BI dashboard, making $5M+ a year in secured funding visible to residents and legislators."
 
@@ -72,6 +74,6 @@ Three years of applications, once scattered across 30-plus tables, are now unifi
   <figcaption>Tim Hunt<span>County Manager, Lewis County</span></figcaption>
 </figure>
 
-<p class="cs-cta" style="margin-top: 2.5rem;"><a class="btn btn-amber" href="mailto:hello@quantify-consulting.com?subject=Interested%20in%20results%20like%20these">Email us</a></p>
+<p class="cs-cta" style="margin-top: 2.5rem;"><a class="btn btn-amber" href="mailto:{{ site.email }}?subject=Interested%20in%20results%20like%20these">Email us</a></p>
 
 Interested in results like these? Let's talk.

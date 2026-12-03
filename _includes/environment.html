@@ -1,0 +1,27 @@
+{%- comment -%}
+  Which site is this build for? Sets `is_preprod` for the page that includes
+  it. Include it once, before anything that reads `is_preprod`.
+
+  The two repos are identical except for CNAME (pre-prod: quantify.fyi,
+  prod: quantify-consulting.com), and _config.yml is copied to prod as-is,
+  so nothing in a copied file can say which site this is. GitHub Pages can:
+  site.github.url is the address GitHub serves this repo at, taken from the
+  repo's own custom domain.
+
+  Fails safe for prod. is_preprod is true ONLY when that address contains
+  quantify.fyi. Anything else, including no value at all (local builds,
+  or a GitHub API hiccup during the build), means "not pre-prod", so the
+  worst case is an indexable pre-prod, never a noindexed prod. The deploy
+  check in .github/workflows/verify-homepage.yml catches the first case.
+
+  What it switches: the robots noindex meta tag (_layouts/default.html and
+  the standalone assessment.html) and robots.txt.
+
+  To test locally, pass a throwaway config that sets the value, e.g. a file
+  containing `github: { url: "https://quantify.fyi" }`:
+    bundle exec jekyll build --config _config.yml,_preprod_test.yml
+  Never commit that file.
+{%- endcomment -%}
+{%- assign is_preprod = false -%}
+{%- assign build_host = site.github.url | default: "" | downcase -%}
+{%- if build_host contains "quantify.fyi" -%}{%- assign is_preprod = true -%}{%- endif -%}

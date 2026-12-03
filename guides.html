@@ -1,0 +1,33 @@
+---
+layout: default
+title: Guides
+seo_title: "Guides for North Country Small Businesses | Quantify"
+description: "Plain-language guides for North Country small businesses and offices: Microsoft 365 or Google Workspace, when to replace the spreadsheets, and more."
+permalink: /guides/
+active_nav: none
+---
+{%- comment -%}
+  Guides index: every published guide in _guides/, in `rank` order.
+  Unpublished outlines are not listed (Jekyll leaves them out).
+{%- endcomment -%}
+<section class="hero hero-compact">
+    <div class="hero-content">
+        <span class="eyebrow">Guides</span>
+        <h1>Straight answers, before you <span class="accent-word">spend</span> anything.</h1>
+        <p class="lead">Short, plain-language guides for North Country businesses and offices, written by the people who do the work.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {%- assign guide_list = site.guides | sort: "rank" %}
+        <ul class="capability-tiles">
+            {%- for guide in guide_list %}
+            <li class="capability-tile">
+                <h3><a class="capability-tile-link" href="{{ guide.url | relative_url }}">{{ guide.title }}</a></h3>
+                {%- if guide.summary %}<p>{{ guide.summary }}</p>{% endif %}
+            </li>
+            {%- endfor %}
+        </ul>
+    </div>
+</section>

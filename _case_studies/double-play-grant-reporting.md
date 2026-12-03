@@ -4,6 +4,8 @@ client: "Double Play Community Center"
 sector: private
 rank: 80
 capabilities: [grants, dashboards, automation]
+location: "Lowville"
+services: []
 summary: "We connected Double Play Community Center's Mindbody and Squarespace data into an automated Looker Studio dashboard, turning hours of manual grant reporting into instant demographic insight."
 description: "How Quantify helped Double Play Community Center, a Lewis County nonprofit, automate grant reporting - unifying Mindbody and Squarespace data into a Looker Studio dashboard that maps participants to townships and updates demographics in real time."
 
