@@ -5,7 +5,7 @@ seo_title: "IT, Software & Data Help in Lowville, NY | Quantify"
 description: "IT support, software, websites, QuickBooks, and bookkeeping in Lowville, NY, from a team based on Shady Ave. Our clients are your neighbors."
 eyebrow: "Lowville, NY"
 h1: "IT, software, and data help in Lowville, NY"
-lead: "Our office is on Shady Ave. The people who answer the phone are the people who do the work, and they live here."
+lead: "Our office is on Shady Ave. The people who answer your email are the people who do the work, and they live here."
 # Pins in these towns count as "nearby" (_data/map_pins.yml). Turin is
 # Christian Community Center, a few miles south.
 pin_towns: [Lowville, Turin]
@@ -17,7 +17,7 @@ case_studies:
   - christian-community-center-rental-automation
   - lewis-county-legislative-resolution-workflow
 testimonial: testimonial
-services: [it-support, bookkeeping, quickbooks, website-design, custom-software, airtable-zapier, microsoft-365, cybersecurity]
+services: [it-support, bookkeeping, quickbooks, website-design, custom-software, airtable-zapier, google-workspace, cybersecurity]
 ---
 ## Lowville is home
 

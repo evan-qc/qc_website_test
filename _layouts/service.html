@@ -3,15 +3,28 @@ layout: default
 ---
 {%- comment -%}
   Front-door service page (_services/*.md). The page is mostly data: front
-  matter fills nine sections in a fixed order, and anything a page leaves
-  empty is skipped rather than shown blank.
+  matter fills the sections below in a fixed order, and anything a page
+  leaves empty is skipped rather than shown blank.
 
     1. Hero      eyebrow, h1 (service + region), lead, calls to action
     2. Problem   the buyer's problem in their words. `problem` and
                  `problem_body`, else the `capability`'s tile_problem and
                  body from _data/capabilities.yml (referenced, not copied).
     3. Included  `included` list, `entry_offer` ("How it starts")
-    4. Price     `price_from`. Empty (the default) hides it. Never guessed.
+    4. Packages  "Packages and pricing", from `packages`: a list of
+                 { name, kind, includes, price, link, price_min, price_max,
+                 price_unit }. `kind` is one of First step, Monthly plan,
+                 Project, Optional add-on, Next step. First steps render
+                 first, marked "Start here"; the rest keep their order.
+                 `price` is shown exactly as written. price_min / price_max
+                 / price_unit feed structured data only, and are set only
+                 where an approved numeric price exists. `packages_note` is
+                 the framing line under the cards (e.g. a worked example).
+                 Prices are approved by Evan word for word: never round,
+                 reword, or add one. (This replaces the old `price_from`.)
+       Promises  "Our promises", the ids in `promises` (_data/promises.yml).
+       Body      the page's own Markdown, if any, for a section only one
+                 page needs (e.g. "Still on QuickBooks Desktop?").
     5. Proof     `proofs`: a list of { cap, url } picking proof lines out of
                  _data/capabilities.yml (omit url for all of that cap's);
                  `practitioner`: a capability slug whose "Who does this
@@ -26,8 +39,9 @@ layout: default
                  entry. Answers are Markdown.
     8. Next      `next_step` (not `next`, which Jekyll reserves): { heading, body, example: { text, url }, link: {
                  label, url } }, the bridge into analytics, automation, AI.
-    9. CTA       phone, booking (when set), the free session, and "Get IT
-                 help" when `it_related` is true.
+    9. CTA       phone (none while _config.yml has none), booking (when
+                 set), the free session, and "Get IT help" when
+                 `it_related` is true.
 
   Service JSON-LD goes out at the end (_includes/schema-service.html).
 {%- endcomment -%}
@@ -73,7 +87,7 @@ layout: default
 </section>
 {%- endif %}
 
-<!-- 3 + 4. What's included, how it starts, and the price -->
+<!-- 3. What's included and how it starts -->
 {%- if page.included or page.entry_offer %}
 <section class="section section-alt">
     <div class="container-narrow">
@@ -91,9 +105,56 @@ layout: default
         <h3 class="service-subhead">How it starts</h3>
         <p>{{ page.entry_offer }}</p>
         {%- endif %}
-        {%- if page.price_from and page.price_from != "" %}
-        <p class="service-price"><span class="capability-proof-label">Starting at</span> {{ page.price_from }}</p>
+    </div>
+</section>
+{%- endif %}
+
+<!-- 4. Packages and pricing, then our promises -->
+{%- assign first_steps = page.packages | where: "kind", "First step" %}
+{%- assign later_steps = page.packages | where_exp: "pkg", "pkg.kind != 'First step'" %}
+{%- assign promise_check = "" %}{% capture promise_check %}{% include promises.html ids=page.promises %}{% endcapture %}
+{%- if page.packages.size > 0 or promise_check != "" %}
+<section class="section">
+    <div class="container">
+        {%- if page.packages.size > 0 %}
+        <div class="section-heading">
+            <h2>Packages and pricing</h2>
+        </div>
+        <ul class="capability-tiles packages">
+            {%- assign ordered_packages = first_steps | concat: later_steps %}
+            {%- for pkg in ordered_packages %}
+            {%- assign is_first = false %}{% if pkg.kind == "First step" %}{% assign is_first = true %}{% endif %}
+            <li class="package{% if is_first %} package--first{% endif %}">
+                <span class="package-kind">{% if is_first %}Start here · {% endif %}{{ pkg.kind }}</span>
+                <h3 class="package-name">{{ pkg.name }}</h3>
+                <p>{{ pkg.includes }}</p>
+                <p class="package-price">{{ pkg.price }}</p>
+                {%- if pkg.link %}
+                {%- assign link_svc = site.services | where: "url", pkg.link | first %}
+                <a href="{{ pkg.link | relative_url }}" class="card-link package-link">{% if link_svc %}See {{ link_svc.title }}{% else %}Learn more{% endif %}</a>
+                {%- endif %}
+            </li>
+            {%- endfor %}
+        </ul>
+        {%- if page.packages_note %}
+        <p class="packages-note">{{ page.packages_note }}</p>
         {%- endif %}
+        {%- endif %}
+        {%- if promise_check != "" %}
+        <div class="container-narrow u-mt-8">
+            {{ promise_check }}
+        </div>
+        {%- endif %}
+    </div>
+</section>
+{%- endif %}
+
+<!-- The page's own Markdown body, for a section only this page needs. -->
+{%- assign page_body = content | strip %}
+{%- if page_body != "" %}
+<section class="section section-alt">
+    <div class="container-narrow cs-body">
+        {{ content }}
     </div>
 </section>
 {%- endif %}

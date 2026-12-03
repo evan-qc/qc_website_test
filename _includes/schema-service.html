@@ -3,9 +3,14 @@
   `provider` points at the ProfessionalService entity by @id (see
   _includes/schema-org.html) and repeats its name and url, so the reference
   still reads on its own on this page. `areaServed` is the same county list.
-  `offers` appears only when the page sets `price_from`; we never publish a
-  guessed price. Every value goes through jsonify, so the JSON stays valid.
+  `hasOfferCatalog` lists one Offer per package that has `price_min` (an
+  approved numeric price; see _layouts/service.html). Packages without
+  numbers ("Free", "Flat quote after the checkup") are left out, and the
+  catalog is left out entirely when no package has numbers. `maxPrice` and
+  `unitText` appear only when set. We never publish a guessed price. Every
+  value goes through jsonify, so the JSON stays valid.
 {%- endcomment -%}
+{%- assign priced_packages = page.packages | where_exp: "pkg", "pkg.price_min" -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -20,10 +25,30 @@
     "name": {{ site.title | jsonify }},
     "url": {{ '/' | absolute_url | jsonify }}
   },
-  {%- if page.price_from and page.price_from != "" %}
-  "offers": {
-    "@type": "Offer",
-    "description": {{ "Starting at " | append: page.price_from | jsonify }}
+  {%- if priced_packages.size > 0 %}
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": {{ page.title | append: " packages" | jsonify }},
+    "itemListElement": [
+      {%- for pkg in priced_packages %}
+      {
+        "@type": "Offer",
+        "name": {{ pkg.name | jsonify }},
+        "description": {{ pkg.includes | jsonify }},
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": {{ pkg.price_min | jsonify }},
+          {%- if pkg.price_max %}
+          "maxPrice": {{ pkg.price_max | jsonify }},
+          {%- endif %}
+          {%- if pkg.price_unit and pkg.price_unit != "" %}
+          "unitText": {{ pkg.price_unit | jsonify }},
+          {%- endif %}
+          "priceCurrency": "USD"
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
   },
   {%- endif %}
   "areaServed": [

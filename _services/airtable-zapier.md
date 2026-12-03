@@ -14,9 +14,30 @@ included:
   - "Airtable bases cleaned up, or rebuilt as a proper relational database"
   - "Forms, approvals, texts, and calendar updates that run on their own"
   - "Connections to the tools you already use: QuickBooks, Outlook, Gmail, Google Calendar, Trello, and more"
-entry_offer: "A short fix-it session for the thing that's broken today. If there's more to do, we scope it from what we find."
-# TODO(specificity): a price for the fix-it session, once set (ledger Q6).
-price_from: ""
+entry_offer: "A Fix-It Session: two hours on the thing that's broken today, $250 to $400 flat. If there's more to do, we scope it from what we find."
+# Packages, prices, and promises approved by Evan word for word (December
+# 2026 packages and pricing brief). Never round, reword, or add a number.
+packages:
+  - name: "Fix-It Session"
+    kind: "First step"
+    includes: "Two hours on the thing that's broken today."
+    price: "$250 to $400 flat"
+    price_min: 250
+    price_max: 400
+  - name: "Automation Sprint"
+    kind: "Project"
+    includes: "One workflow, built, tested, and documented."
+    price: "$1,000 to $3,000"
+    price_min: 1000
+    price_max: 3000
+  - name: "Core Business Platform"
+    kind: "Project"
+    includes: "The full system."
+    price: "$10,000 to $25,000"
+    link: "/custom-software/"
+    price_min: 10000
+    price_max: 25000
+promises: [fixed-price, proposal, you-own-it, insured]
 zapier_partner: true
 proofs:
   - cap: custom-apps
@@ -25,8 +46,7 @@ proofs:
 case_studies: [nch-case-study, christian-community-center-rental-automation, commercial-food-sanitation-core-business-platform]
 faq:
   - question: "What does it cost?"
-    answer: "A fix-it session is short and scoped up front. Bigger builds get a number before you commit to anything."
-    # TODO(specificity): session price once set.
+    answer: "A Fix-It Session is $250 to $400 flat for two hours. An Automation Sprint, one workflow built, tested, and documented, is $1,000 to $3,000. A full Core Business Platform runs $10,000 to $25,000."
   - question: "Can you fix something someone else built?"
     answer: "Usually, yes. We'll look at it, tell you what's wrong, and whether it's worth fixing or rebuilding."
   - question: "Airtable or a spreadsheet?"

@@ -50,14 +50,17 @@ address_region: "NY"
 address_postal: "13367"
 linkedin_url: "https://www.linkedin.com/company/quantify-consulting-llc"
 
-# Phone. Published site-wide: the header (click-to-call on phones), the
-# footer, the contact blocks, service and town pages, and the `telephone`
-# field in structured data. `phone` is the display format; use exactly this
-# format on the Google Business Profile and every listing, so they match the
-# site. `phone_e164` feeds tel: links and schema. Empty either one and every
-# phone element disappears.
-phone: "(315) 486-3742"
-phone_e164: "+13154863742"
+# No phone number. We do not publish one anywhere on the site: no tel: links,
+# no telephone field in structured data. Email and the contact form on
+# /get-started.html are the ways in, and the copy points there.
+#
+# The phone elements are still wired up (_includes/phone-link.html: header
+# click-to-call, footer, direct-contact, service and town pages, schema), so
+# they render nothing while these are empty. Set both to bring them back,
+# with `phone` as the display format, e.g. "(315) 555-0100", and
+# `phone_e164` for tel: links and schema, e.g. "+13155550100".
+phone: ""
+phone_e164: ""
 
 # ---------------------------------------------------------------------------
 # Front doors. Each element hides itself while its value is "".
@@ -66,13 +69,14 @@ phone_e164: "+13154863742"
 #                    today: the free session runs through the form on
 #                    /get-started.html, which is the booking path.
 #   it_help_url      Where "Get IT help" goes. Today, the same form.
-#   it_help_promise  Reply promise shown beside "Get IT help", e.g. "Same
-#                    business day". Empty on purpose: we promise no SLA. Set
-#                    it only to a promise we keep every single time.
+#   it_help_promise  Reply promise shown beside "Get IT help". Approved by
+#                    Evan (December 2026); it matches the `it-reply` promise
+#                    in _data/promises.yml. We never promise a same-day
+#                    reply. Set it only to a promise we keep every time.
 # ---------------------------------------------------------------------------
 booking_url: ""
 it_help_url: "/get-started.html#contact-form"
-it_help_promise: ""
+it_help_promise: "Within 2 business days, usually the next business day"
 
 # ---------------------------------------------------------------------------
 # Public profiles. Every non-empty one is listed in structured data
@@ -186,8 +190,12 @@ defaults:
       # `rank` orders the service lists (what-we-do.html, the footer),
       # lowest first, spaced by 10 like case studies.
       rank: 9999
-      # Empty hides the price block and the schema `offers`. Never guess.
-      price_from: ""
+      # "Packages and pricing" cards and the schema OfferCatalog. Prices are
+      # approved by Evan word for word (see _layouts/service.html).
+      packages: []
+      # Promise ids from _data/promises.yml for the "Our promises" block.
+      # Must stay a list: the include shows every promise when given none.
+      promises: []
       # true adds the "Get IT help" path to the page's calls to action.
       it_related: false
       faq: []

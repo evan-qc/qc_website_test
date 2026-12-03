@@ -1,0 +1,27 @@
+{%- comment -%}
+  "Our promises" block, from _data/promises.yml, in that file's order.
+
+  Params:
+    ids      list of promise ids to show, e.g. page.promises. Omit to show
+             every promise (get-started.html does).
+    heading  optional heading text. Default "Our promises".
+
+  Renders nothing if no listed id matches, so an empty list leaves no
+  empty box behind.
+{%- endcomment -%}
+{%- assign shown_promises = "" | split: "" -%}
+{%- for promise in site.data.promises -%}
+  {%- if include.ids == nil or include.ids contains promise.id -%}
+    {%- assign shown_promises = shown_promises | push: promise -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if shown_promises.size > 0 %}
+<div class="promises">
+    <h3 class="promises-heading">{{ include.heading | default: "Our promises" }}</h3>
+    <ul class="promise-list">
+        {%- for promise in shown_promises %}
+        <li>{{ promise.text }}</li>
+        {%- endfor %}
+    </ul>
+</div>
+{%- endif %}

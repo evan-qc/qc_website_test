@@ -16,15 +16,31 @@ included:
   - "A written fix list, in the order to do it"
   - "Plain answers, including the parts you won't enjoy hearing"
 entry_offer: "A fixed-fee assessment that ends with a written fix list you keep."
-# TODO(specificity): the assessment's fixed fee, once we publish one (ledger Q6).
-price_from: ""
+# Packages, prices, and promises approved by Evan word for word (December
+# 2026 packages and pricing brief). Never round, reword, or add a number.
+packages:
+  - name: "Insurance Readiness Review"
+    kind: "First step"
+    includes: "We walk through your cyber insurance questionnaire with you and answer it accurately."
+    price: "$250 flat, credited toward an assessment"
+    price_min: 250
+  - name: "Security Assessment"
+    kind: "Project"
+    includes: "A fixed-fee review that ends with a written fix list, ranked by risk."
+    price: "$1,000 to $3,000"
+    price_min: 1000
+    price_max: 3000
+  - name: "Fix-List Remediation"
+    kind: "Project"
+    includes: "We fix what the assessment found. Ongoing protection rolls into IT support."
+    price: "Quoted from the fix list"
+promises: [fixed-price, proposal, on-site, it-reply, insured]
 practitioner: assessments
 faq:
   - question: "What does it cost?"
-    answer: "It's a fixed fee, set by the size of what we're assessing. You'll know the number before we start."
-    # TODO(specificity): publish the fee or a starting price once set.
+    answer: "An Insurance Readiness Review is $250 flat, credited toward an assessment. A Security Assessment is $1,000 to $3,000, and you'll have the fixed fee in writing before we start. Fixes are quoted from the fix list."
   - question: "Will this help with our cyber insurance questionnaire?"
-    answer: "Yes. What your insurer is going to ask about is part of the assessment, along with what to fix before you answer."
+    answer: "Yes. The Insurance Readiness Review walks through your questionnaire with you and answers it accurately. A full assessment also covers what to fix before you answer."
   - question: "We already have an IT vendor. Do we still need this?"
     answer: "Probably more than most. If you have an IT vendor but no IT director, nobody is sitting on your side of the table. This is an independent read on where you stand."
   - question: "Who does the assessment?"

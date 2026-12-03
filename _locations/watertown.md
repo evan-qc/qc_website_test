@@ -13,7 +13,7 @@ pin_towns: [Watertown]
 other_clients: ["Jefferson County"]
 case_studies:
   - north-country-landfill-financial-model
-services: [it-support, cybersecurity, microsoft-365, website-design, custom-software, quickbooks, airtable-zapier, bookkeeping]
+services: [it-support, cybersecurity, google-workspace, website-design, custom-software, quickbooks, airtable-zapier, bookkeeping]
 ---
 ## Close to home
 

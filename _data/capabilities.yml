@@ -152,21 +152,21 @@
 # entry when one exists (local search ledger Q8, Q16).
 - slug: managed-it
   short: "Managed IT"
-  pages: ["/it-support/", "/microsoft-365/"]
+  pages: ["/it-support/", "/google-workspace/"]
   title: "Managed IT"
   tagline: "IT support from people who have run it for a county."
   tile_problem: "Your IT department is whoever is best with computers."
-  tile_line: "Help desk, Microsoft 365 or Google Workspace, security, and backups, handled."
+  tile_line: "Help desk, Google Workspace, security, and backups, handled."
   body: >-
     Most organizations up here are too small for a full-time IT department and too
     important to run without one. So IT becomes a side job: someone resets passwords,
     someone else renews the domain, and nobody is sure the backups work until the day
     they need them.
   body_2: >-
-    We take that off your plate: help desk support for your staff, Microsoft 365 or
-    Google Workspace administration, accounts and devices, security, backups, and the
-    network that ties it together, with someone in your building when it needs a
-    person.
+    We take that off your plate: help desk support for your staff, Google Workspace
+    administration (or Microsoft 365, if that's what you already run), accounts and
+    devices, security, backups, and the network that ties it together, with someone
+    in your building when it needs a person.
   practitioner_label: "Who does this work"
   practitioner: >-
     Conner Biolsi ran IT for Lewis County government for nearly six years: help desk,
