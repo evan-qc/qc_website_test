@@ -162,6 +162,12 @@ defaults:
       # renumbering the others. Unranked studies fall back to 9999 (last).
       rank: 9999
       capabilities: []  # keeps capability filtering safe when none are tagged
+      # Service pages this study shows (slugs from _services/), for the
+      # "Related services" links. Empty is safe, like capabilities.
+      services: []
+      # Town the client is in, only where the repo says so (map_pins.yml).
+      # Links to a published town page whose pin_towns include it.
+      location: ""
       # jekyll-seo-tag calls every collection document a BlogPosting
       # unless told otherwise. These are pages, not dated posts.
       seo:

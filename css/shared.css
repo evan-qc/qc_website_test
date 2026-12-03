@@ -3927,3 +3927,16 @@ html:not([data-js]) .audience-switch {
 .location-story p + p {
     margin-top: 1rem;
 }
+
+/* Case study pages: related service pages and the nearby town page, under
+   the body (_layouts/case-study.html). */
+.cs-related {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.95rem;
+}
+
+.cs-related p + p {
+    margin-top: 0.5rem;
+}

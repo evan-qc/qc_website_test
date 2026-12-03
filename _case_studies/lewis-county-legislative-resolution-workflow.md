@@ -4,6 +4,8 @@ client: "Lewis County Government"
 sector: public
 rank: 40
 capabilities: [automation]
+location: "Lowville"
+services: [microsoft-365, airtable-zapier]
 summary: "We replaced Lewis County's manual, Adobe-form resolution process with an automated workflow that drafts resolutions, files and tracks every submission, and gives 30 departments real-time visibility into where their requests stand."
 description: "How Quantify automated resolution drafting for Lewis County, turning a slow, error-prone paper process serving 30 departments into a faster, fully tracked workflow built on Microsoft Forms, OpenAI, Zapier, and Power Automate."
 hero_image: "/assets/case-studies/legislators_hero.webp"

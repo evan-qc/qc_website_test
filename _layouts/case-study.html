@@ -35,5 +35,28 @@ active_nav: work
         {{ content }}
     </div>
 
+    {%- comment -%}
+      Related services (`services` slugs) and the nearby town page: the first
+      published town page whose `pin_towns` include this study's `location`.
+      Each line renders only when it has something real to link to.
+    {%- endcomment -%}
+    {%- assign related_urls = "" | split: "" %}
+    {%- for slug in page.services %}{% assign related_url = "/" | append: slug | append: "/" %}{% assign related_urls = related_urls | push: related_url %}{% endfor %}
+    {%- capture related_links %}{% include service-links.html pages=related_urls sep=" · " %}{% endcapture %}
+    {%- assign nearby_town = nil %}
+    {%- if page.location and page.location != "" %}
+    {%- for loc in site.locations %}{% if loc.pin_towns contains page.location %}{% assign nearby_town = loc %}{% break %}{% endif %}{% endfor %}
+    {%- endif %}
+    {%- if related_links != "" or nearby_town %}
+    <aside class="cs-related" aria-label="Related pages">
+        {%- if related_links != "" %}
+        <p><span class="capability-proof-label">Related services</span> {{ related_links }}</p>
+        {%- endif %}
+        {%- if nearby_town %}
+        <p><span class="capability-proof-label">Nearby</span> <a href="{{ nearby_town.url | relative_url }}">More of our work in and around {{ nearby_town.town }}</a></p>
+        {%- endif %}
+    </aside>
+    {%- endif %}
+
     <p class="cs-back"><a href="{{ '/case-studies.html' | relative_url }}" class="card-link">← Back to case studies</a></p>
 </div>
