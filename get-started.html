@@ -19,7 +19,8 @@ active_nav: talk
      laptop reads about $10,000 engagements first. Both currently lead to the
      same form below: it_help_url and booking_url in _config.yml decide where
      each button goes, and either door's extras hide while their values are
-     empty. The 48-hour reply line belongs to the free-session door only. -->
+     empty. The free-session door carries the 2-business-day reply line; the
+     IT door carries it_help_promise. -->
 <section class="section section-tight">
     <div class="container">
         <div class="section-heading">
@@ -41,7 +42,7 @@ active_nav: talk
             <div class="value-block front-door">
                 <span class="eyebrow">Planning something bigger?</span>
                 <h3>Book a free session</h3>
-                <p>New systems, reporting, automation, or a project with some size to it. One free hour on where the pain is, then a written assessment you keep. We respond within 48 hours.</p>
+                <p>New systems, reporting, automation, or a project with some size to it. One free hour on where the pain is, then a written assessment you keep. We respond within 2 business days.</p>
                 <div class="hero-cta-row">
                     {%- capture booking_link %}{% include booking-link.html class="btn btn-amber" %}{% endcapture %}
                     {%- if booking_link != "" %}
