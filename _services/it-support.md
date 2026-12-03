@@ -29,8 +29,7 @@ faq:
   - question: "Do you come on site?"
     answer: "Yes. Most day-to-day help happens remotely, which keeps it quick, and someone comes to your building when it needs a person. Anywhere in the North Country, we can be there this week."
   - question: "How fast do you respond?"
-    answer: "Call us for anything urgent. It's the fastest way to reach a person."
-    # TODO(specificity): add a response-time promise if we ever commit to one (ledger Q3: no SLA today).
+    answer: "IT help requests get a reply within 2 business days, usually the next business day. For anything urgent, use the [IT help form](/get-started.html#contact-form) and say so."
   # TODO(specificity): service hours and after-hours coverage, once decided (ledger Q7).
   - question: "Is there a long contract?"
     answer: "You're never locked into more than the problem in front of us. We start with a checkup, and anything after that is scoped on what we actually find."

@@ -50,14 +50,17 @@ address_region: "NY"
 address_postal: "13367"
 linkedin_url: "https://www.linkedin.com/company/quantify-consulting-llc"
 
-# Phone. Published site-wide: the header (click-to-call on phones), the
-# footer, the contact blocks, service and town pages, and the `telephone`
-# field in structured data. `phone` is the display format; use exactly this
-# format on the Google Business Profile and every listing, so they match the
-# site. `phone_e164` feeds tel: links and schema. Empty either one and every
-# phone element disappears.
-phone: "(315) 486-3742"
-phone_e164: "+13154863742"
+# No phone number. We do not publish one anywhere on the site: no tel: links,
+# no telephone field in structured data. Email and the contact form on
+# /get-started.html are the ways in, and the copy points there.
+#
+# The phone elements are still wired up (_includes/phone-link.html: header
+# click-to-call, footer, direct-contact, service and town pages, schema), so
+# they render nothing while these are empty. Set both to bring them back,
+# with `phone` as the display format, e.g. "(315) 555-0100", and
+# `phone_e164` for tel: links and schema, e.g. "+13155550100".
+phone: ""
+phone_e164: ""
 
 # ---------------------------------------------------------------------------
 # Front doors. Each element hides itself while its value is "".
