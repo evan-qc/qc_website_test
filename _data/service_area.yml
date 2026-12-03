@@ -3,7 +3,10 @@
 #
 # counties  The eight North Country counties, in display order. Written
 #           without "County"; templates add it where needed.
-# towns     The footer's "Serving ..." line, in display order.
+# towns     The footer's "Serving ..." line, in display order. `page` is
+#           the town's page in _locations/. The name links to it only while
+#           that page is published (_includes/town-list.html), so a draft
+#           page can be named here ahead of time.
 counties:
   - Oneida
   - Oswego
@@ -16,13 +19,20 @@ counties:
 
 towns:
   - name: Watertown
+    page: /watertown/
   - name: Utica
+    page: /utica-rome/
   - name: Rome
+    page: /utica-rome/
   - name: Oswego
   - name: Ogdensburg
+    page: /ogdensburg/
   - name: Potsdam
+    page: /potsdam-canton/
   - name: Canton
+    page: /potsdam-canton/
   - name: Malone
   - name: Herkimer
   - name: Old Forge
   - name: Lowville
+    page: /lowville/

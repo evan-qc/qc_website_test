@@ -67,7 +67,7 @@
                     <p>Data, systems, and IT help for the North Country.</p>
                     {%- assign area = site.data.service_area %}
                     <p class="footer-region">{{ site.address_locality }}, {{ site.address_region }} · Serving {{ area.counties | array_to_sentence_string }} counties.</p>
-                    <p class="footer-towns">Serving {% for town in area.towns %}{{ town.name }}, {% endfor %}and everywhere in between.</p>
+                    <p class="footer-towns">Serving {% include town-list.html %}and everywhere in between.</p>
                 </div>
                 <div>
                     <h4>Quantify</h4>

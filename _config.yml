@@ -84,10 +84,15 @@ it_help_promise: ""
 #   google_review_url    The profile's "Ask for reviews" link. Powers the
 #                        "Review us on Google" link in the footer.
 #   zapier_partner_url   Zapier Partner Directory listing.
+#   zapier_partner_tier  Our tier in Zapier's partner program, shown on
+#                        /airtable-zapier/ ("a Zapier Silver Partner").
+#                        Check it against the listing now and then; empty
+#                        drops the tier and keeps the listing line.
 # ---------------------------------------------------------------------------
 google_business_url: "https://maps.google.com/?cid=2770038246333315666"
 google_review_url: "https://g.page/r/CVJ68dYbJ3EmEAI/review"
 zapier_partner_url: "https://zapier.com/partnerdirectory/partner/quantify-consulting"
+zapier_partner_tier: "Silver"
 
 # ---------------------------------------------------------------------------
 # Consulting-firm delivery capacity.
@@ -138,6 +143,11 @@ collections:
   services:
     output: true
     permalink: /:name/
+  # Town pages (/lowville/, /watertown/), one file each in _locations/.
+  # Real local content only: see _layouts/location.html.
+  locations:
+    output: true
+    permalink: /:name/
 
 # Default layouts per content type
 defaults:
@@ -152,6 +162,10 @@ defaults:
       # renumbering the others. Unranked studies fall back to 9999 (last).
       rank: 9999
       capabilities: []  # keeps capability filtering safe when none are tagged
+      # jekyll-seo-tag calls every collection document a BlogPosting
+      # unless told otherwise. These are pages, not dated posts.
+      seo:
+        type: WebPage
   - scope:
       path: ""
       type: services
@@ -168,6 +182,22 @@ defaults:
       faq: []
       proofs: []
       case_studies: []
+      seo:
+        type: WebPage  # not BlogPosting (see case_studies above)
+  - scope:
+      path: ""
+      type: locations
+    values:
+      layout: location
+      active_nav: none
+      # ProfessionalService structured data on every town page.
+      schema_org: true
+      pin_towns: []
+      other_clients: []
+      case_studies: []
+      services: []
+      seo:
+        type: WebPage  # not BlogPosting (see case_studies above)
   # Default share image for Open Graph and Twitter cards on every page.
   # A page can set its own `image` in front matter to override it.
   - scope:

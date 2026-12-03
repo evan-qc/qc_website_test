@@ -3910,3 +3910,20 @@ html:not([data-js]) .audience-switch {
     margin-bottom: 0;
 }
 
+
+/* =========================================================
+   Town pages (_layouts/location.html)
+   ========================================================= */
+
+/* The hand-written local story (the page body, in Markdown). */
+.location-story h2 {
+    margin: 2.25rem 0 0.75rem;
+}
+
+.location-story h2:first-child {
+    margin-top: 0;
+}
+
+.location-story p + p {
+    margin-top: 1rem;
+}

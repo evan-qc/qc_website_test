@@ -1,0 +1,143 @@
+---
+layout: default
+---
+{%- comment -%}
+  Town page (_locations/*.md). Real local content only. A page that just
+  swaps in a town name is a doorway page, which Google demotes, so every
+  claim here must come from the repo:
+
+    - the page body (Markdown) is the local story, written by hand;
+    - clients come from _data/map_pins.yml (`pin_towns`: which pin towns
+      count as "in and around" this one), so the pin rule holds here too:
+      a named, linked client means a published case study;
+    - `other_clients`: clients we may name but not link (logo permission,
+      no public case study, e.g. Jefferson County). Never link these;
+    - `case_studies`: slugs shown as cards;
+    - `testimonial`: a key in _data/home.yml (e.g. testimonial), verbatim;
+    - `services`: service page slugs in display order. Any published
+      service not listed follows in `rank` order;
+    - the on-site line is the repo's existing claim, word for word.
+
+  ProfessionalService JSON-LD comes from the layout via `schema_org: true`
+  (a collection default in _config.yml).
+{%- endcomment -%}
+{%- if site.booking_url and site.booking_url != "" -%}
+  {%- assign session_url = site.booking_url | relative_url -%}{%- assign session_track = "booking" -%}
+{%- else -%}
+  {%- assign session_url = '/get-started.html' | relative_url -%}{%- assign session_track = "" -%}
+{%- endif -%}
+
+<!-- Hero -->
+<section class="hero hero-compact">
+    <div class="hero-content">
+        <span class="eyebrow">{{ page.eyebrow | default: page.title }}</span>
+        <h1>{{ page.h1 }}</h1>
+        {%- if page.lead %}
+        <p class="lead">{{ page.lead }}</p>
+        {%- endif %}
+        <div class="hero-cta-row">
+            <a href="{{ session_url }}" class="btn btn-amber"{% if session_track != "" %} data-track="{{ session_track }}"{% endif %}>Book a free session</a>
+            {% include phone-link.html class="btn btn-ghost" %}
+        </div>
+    </div>
+</section>
+
+<!-- The local story, from the page body -->
+<section class="section">
+    <div class="container-narrow location-story">
+        {{ content }}
+    </div>
+</section>
+
+<!-- Clients in and around this town -->
+{%- assign local_pins = "" | split: "" %}
+{%- for pin in site.data.map_pins.pins %}
+{%- if pin.url and page.pin_towns contains pin.town %}{% assign local_pins = local_pins | push: pin %}{% endif %}
+{%- endfor %}
+{%- if local_pins.size > 0 or page.other_clients.size > 0 %}
+<section class="section section-alt">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>{{ page.clients_heading | default: "Clients nearby" }}</h2>
+        </div>
+        <ul class="arrow-list">
+            {%- for pin in local_pins %}
+            <li><strong>{{ pin.label }}</strong>, {{ pin.town }}. <a href="{{ pin.url | relative_url }}" class="card-link">Read the case study</a></li>
+            {%- endfor %}
+            {%- for name in page.other_clients %}
+            <li><strong>{{ name }}</strong></li>
+            {%- endfor %}
+        </ul>
+    </div>
+    {%- if page.case_studies.size > 0 %}
+    <div class="container u-mt-8">
+        <div class="card-grid case-grid">
+            {%- for slug in page.case_studies %}
+            {%- assign path = "_case_studies/" | append: slug | append: ".md" %}
+            {%- assign study = site.case_studies | where: "path", path | first %}
+            {%- if study %}{% include case-study-card.html study=study %}{% endif %}
+            {%- endfor %}
+        </div>
+    </div>
+    {%- endif %}
+</section>
+{%- endif %}
+
+<!-- Testimonial, verbatim from _data/home.yml -->
+{%- if page.testimonial %}
+{%- assign town_testimonial = site.data.home[page.testimonial] %}
+{% include testimonial.html t=town_testimonial %}
+{%- endif %}
+
+<!-- Services -->
+{%- assign ordered = "" | split: "" %}
+{%- for slug in page.services %}
+{%- assign svc = site.services | where: "slug", slug | first %}
+{%- if svc %}{% assign ordered = ordered | push: svc %}{% endif %}
+{%- endfor %}
+{%- assign by_rank = site.services | sort: "rank" %}
+{%- for svc in by_rank %}{% unless page.services contains svc.slug %}{% assign ordered = ordered | push: svc %}{% endunless %}{% endfor %}
+{%- if ordered.size > 0 %}
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>{{ page.services_heading | default: "What we do here" }}</h2>
+        </div>
+        <ul class="capability-tiles location-services">
+            {%- for svc in ordered %}
+            <li class="capability-tile">
+                <h3><a class="capability-tile-link" href="{{ svc.url | relative_url }}">{{ svc.title }}</a></h3>
+                <p>{{ svc.lead }}</p>
+            </li>
+            {%- endfor %}
+        </ul>
+    </div>
+</section>
+{%- endif %}
+
+<!-- On site -->
+<section class="section section-alt">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>In your building this week</h2>
+        </div>
+        <p>Anywhere in the North Country, we can be in your building this week. Coffee's on us.</p>
+        <address class="contact-address">
+            Quantify<br>
+            {{ site.address_street }}<br>
+            {{ site.address_locality }}, {{ site.address_region }} {{ site.address_postal }}
+        </address>
+    </div>
+</section>
+
+<!-- Call to action -->
+<section class="cta-banner">
+    <div class="container">
+        <h2>{{ page.cta_heading | default: "Start with a conversation, not a contract." }}</h2>
+        <p>One free hour on where the pain is, then a written assessment you keep, whether or not you hire us.</p>
+        <div class="hero-cta-row service-cta-row">
+            <a href="{{ session_url }}" class="btn btn-amber"{% if session_track != "" %} data-track="{{ session_track }}"{% endif %}>Book a free session</a>
+        </div>
+        {% include direct-contact.html class="direct-contact--on-dark" %}
+    </div>
+</section>
