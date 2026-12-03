@@ -69,13 +69,14 @@ phone_e164: ""
 #                    today: the free session runs through the form on
 #                    /get-started.html, which is the booking path.
 #   it_help_url      Where "Get IT help" goes. Today, the same form.
-#   it_help_promise  Reply promise shown beside "Get IT help", e.g. "Same
-#                    business day". Empty on purpose: we promise no SLA. Set
-#                    it only to a promise we keep every single time.
+#   it_help_promise  Reply promise shown beside "Get IT help". Approved by
+#                    Evan (December 2026); it matches the `it-reply` promise
+#                    in _data/promises.yml. We never promise a same-day
+#                    reply. Set it only to a promise we keep every time.
 # ---------------------------------------------------------------------------
 booking_url: ""
 it_help_url: "/get-started.html#contact-form"
-it_help_promise: ""
+it_help_promise: "Within 2 business days, usually the next business day"
 
 # ---------------------------------------------------------------------------
 # Public profiles. Every non-empty one is listed in structured data
@@ -189,8 +190,12 @@ defaults:
       # `rank` orders the service lists (what-we-do.html, the footer),
       # lowest first, spaced by 10 like case studies.
       rank: 9999
-      # Empty hides the price block and the schema `offers`. Never guess.
-      price_from: ""
+      # "Packages and pricing" cards and the schema OfferCatalog. Prices are
+      # approved by Evan word for word (see _layouts/service.html).
+      packages: []
+      # Promise ids from _data/promises.yml for the "Our promises" block.
+      # Must stay a list: the include shows every promise when given none.
+      promises: []
       # true adds the "Get IT help" path to the page's calls to action.
       it_related: false
       faq: []

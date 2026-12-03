@@ -3261,11 +3261,19 @@ textarea {
     padding-top: 1.25rem;
 }
 
-/* "Get IT help" reply promise, when it_help_promise is set. */
+/* "Get IT help" reply promise, when it_help_promise is set. It sits in a
+   wrapping button row, so it takes a line of its own under the buttons. */
 .it-help-promise {
+    flex-basis: 100%;
     font-size: 0.9rem;
     color: var(--text-muted);
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.cta-banner .it-help-promise {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    order: 1; /* under both buttons, not between them */
 }
 
 /* The form section is a jump target (#contact-form); clear the sticky
@@ -3901,12 +3909,95 @@ html:not([data-js]) .audience-switch {
     margin-bottom: 0.5rem;
 }
 
-/* Starting price. Renders only when the page sets price_from. */
-.service-price {
-    margin-top: 1rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+/* "Packages and pricing" cards. Laid out by .capability-tiles (one, two,
+   then three across); the card itself is static, so no hover lift. First
+   steps lead and carry an accent border: the way to start. */
+.package {
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1.2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+}
+
+.package--first {
+    border: 2px solid var(--accent);
+}
+
+.package-kind {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.package--first .package-kind {
+    color: var(--accent);
+}
+
+.package-name {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+}
+
+.package p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.package .package-price {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
     color: var(--text-heading);
+}
+
+.package-link {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+}
+
+/* Framing line under the cards, e.g. the IT worked example. */
+.packages-note {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* "Our promises" (_includes/promises.html). */
+.promises {
+    padding: 1.25rem 1.4rem;
+    background: var(--brand-linen);
+    border-radius: var(--radius-md);
+}
+
+.promises-heading {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.promise-list {
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+}
+
+.promise-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.promise-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
 }
 
 /* Calls to action on the closing banner: centred, like the banner copy. */

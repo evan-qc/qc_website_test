@@ -1,0 +1,39 @@
+# Our promises. One source for every "Our promises" block: the service pages
+# (each lists the ids it shows in its `promises` front matter) and
+# get-started.html, which shows all of them.
+#
+# Approved word for word by Evan (packages and pricing brief, December 2026).
+# Change a promise only on his say-so, and only if we keep it every time.
+# The order here is the display order.
+#
+#   id    short key used in front matter
+#   text  the promise, exactly as published
+#
+# We never promise a same-day reply. Do not add one here or imply one in copy.
+
+- id: fixed-price
+  text: "A fixed, written price before any work starts."
+
+- id: no-contracts
+  text: "No long-term contracts. Monthly plans are month to month, with 30 days' notice to cancel."
+
+- id: proposal
+  text: "A written proposal within 2 business days of our first conversation."
+
+- id: you-own-it
+  text: "You own everything we build: your website, your data, your accounts."
+
+- id: site-live-2-weeks
+  text: "Websites live in 2 weeks from the day you send your content."
+
+- id: no-site-fee
+  text: "No monthly fee to keep your website live. The care plan is optional."
+
+- id: on-site
+  text: "On site anywhere in the North Country this week."
+
+- id: it-reply
+  text: "IT help requests get a reply within 2 business days, usually the next business day."
+
+- id: insured
+  text: "Insured, with a certificate of insurance on request."
