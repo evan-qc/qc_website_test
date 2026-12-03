@@ -6,6 +6,8 @@ description: "Bookkeeping for Lowville, Watertown, and North Country small busin
 eyebrow: "Bookkeeping · Lowville and Watertown"
 h1: "Bookkeeping for Lowville, Watertown, and North Country small businesses"
 lead: "Books kept by the same people who build your systems, so the numbers and the work finally match."
+# Short line for the homepage "Small business services" strip.
+tile_line: "Catch-up books, then monthly, kept by people you know."
 problem: "The books are months behind, and the work never slows down enough to catch up."
 problem_body: "For most small businesses, bookkeeping is the job that happens after the real job, late at night or not at all. Then tax time arrives, or the bank asks for numbers, and somebody spends a week reconstructing what happened."
 included:

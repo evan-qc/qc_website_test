@@ -6,6 +6,8 @@ description: "Small business website design in Watertown, Lowville, and Northern
 eyebrow: "Website design · Watertown, Lowville, and Northern New York"
 h1: "Website design for Watertown, Lowville, and Northern New York businesses"
 lead: "A fast, modern site you're proud to send people to, that reads well on a phone and connects to the systems behind it."
+# Short line for the homepage "Small business services" strip.
+tile_line: "Fast, phone-friendly sites you can keep current."
 capability: web
 included:
   - "A site that loads fast and reads well on a phone"

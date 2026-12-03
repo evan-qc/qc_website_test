@@ -6,6 +6,8 @@ description: "QuickBooks cleanup and consulting for North Country small business
 eyebrow: "QuickBooks · Lowville and the North Country"
 h1: "QuickBooks help and cleanup for North Country businesses"
 lead: "Get QuickBooks straight, then stop typing the same job into it three times."
+# Short line for the homepage "Small business services" strip.
+tile_line: "Clean books, connected to intake and invoicing."
 problem: "Every job gets written down, typed into a spreadsheet, then typed into QuickBooks again."
 problem_body: "It's how most small businesses still run. A call comes in, someone writes it down, gathers the details, writes those down, then re-enters everything into QuickBooks to build an estimate. The same information gets keyed in several times, in several places, and the books fall behind whenever the work gets busy."
 included:

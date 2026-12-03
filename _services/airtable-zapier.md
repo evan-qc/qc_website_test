@@ -6,6 +6,8 @@ description: "Airtable and Zapier consulting for North Country businesses and no
 eyebrow: "Airtable and Zapier · Northern New York"
 h1: "Airtable and Zapier help for North Country businesses"
 lead: "Fix the Zap that stopped firing, clean up the base that grew sideways, or build the system you should have had from the start."
+# Short line for the homepage "Small business services" strip.
+tile_line: "Fix the Zap that broke. Clean up the base."
 capability: automation
 included:
   - "Fixes for Zaps and automations that broke or misfire"

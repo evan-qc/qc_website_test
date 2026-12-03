@@ -6,6 +6,8 @@ description: "IT support for small businesses and nonprofits in Lowville, Watert
 eyebrow: "IT support · Lowville and the North Country"
 h1: "IT support for Lowville, Watertown, and the North Country"
 lead: "Help desk, Microsoft 365 or Google Workspace, security, and backups, handled by people who have run IT for a county and live down the road."
+# Short line for the homepage "Small business services" strip.
+tile_line: "Help desk, Microsoft 365, security, and backups, handled."
 capability: managed-it
 it_related: true
 included:

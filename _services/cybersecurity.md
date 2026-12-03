@@ -6,6 +6,8 @@ description: "Cybersecurity and IT assessments for Northern NY businesses and lo
 eyebrow: "Cybersecurity · Northern New York"
 h1: "Cybersecurity assessments for Northern New York organizations"
 lead: "An honest read on where you stand, what your insurer will ask about, and what to fix first, from someone who has run IT for a county."
+# Short line for the homepage "Small business services" strip.
+tile_line: "A plain, written fix list, in the order to do it."
 capability: assessments
 it_related: true
 included:

@@ -6,6 +6,8 @@ description: "Custom software and databases for Northern NY businesses and local
 eyebrow: "Custom software · Utica, Watertown, and the North Country"
 h1: "Custom software for Utica, Watertown, and the North Country"
 lead: "Replace the pile of spreadsheets with one system your team actually runs the work in, usually live in weeks."
+# Short line for the homepage "Small business services" strip.
+tile_line: "One system your team actually runs the work in."
 capability: custom-apps
 included:
   - "A real database, with the fields your work actually has"

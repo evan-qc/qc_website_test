@@ -6,6 +6,8 @@ description: "Microsoft 365 and Google Workspace setup, business email, and migr
 eyebrow: "Microsoft 365 · Northern New York"
 h1: "Microsoft 365 setup and support for North Country businesses"
 lead: "Business email, files, and logins set up properly, or moved over cleanly, by people who have run IT for a county."
+# Short line for the homepage "Small business services" strip.
+tile_line: "Business email, files, and logins, set up properly."
 problem: "Email, files, and logins grew one account at a time, and nobody is sure who has access to what."
 problem_body: "Most small offices never set up Microsoft 365 or Google Workspace on purpose. It accumulated: a shared password here, a personal account there, files in three places. It works until someone leaves, a laptop dies, or an insurer asks how you manage access."
 it_related: true

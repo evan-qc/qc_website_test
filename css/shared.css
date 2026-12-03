@@ -2817,6 +2817,22 @@ textarea {
     }
 }
 
+/* Compact variant: the homepage "Small business services" strip. Eight
+   short tiles, four across on wide screens. */
+@media (min-width: 960px) {
+    .capability-tiles--compact {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.capability-tiles--compact .capability-tile {
+    padding: 0.95rem 1.05rem;
+}
+
+.capability-tiles--compact .capability-tile p {
+    font-size: 0.9rem;
+}
+
 /* The tile is not an <a>. The name link stretches over it with ::after, and
    the proof link is lifted above that layer, so both work and neither nests
    inside the other. */
