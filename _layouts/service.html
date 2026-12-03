@@ -217,6 +217,25 @@ layout: default
 </section>
 {%- endif %}
 
+<!-- Guides that point at this service (`services` in _guides/*.md). -->
+{%- assign my_guides = "" | split: "" %}
+{%- assign all_guides = site.guides | sort: "rank" %}
+{%- for guide in all_guides %}{% if guide.services contains page.slug %}{% assign my_guides = my_guides | push: guide %}{% endif %}{% endfor %}
+{%- if my_guides.size > 0 %}
+<section class="section section-tight">
+    <div class="container-narrow">
+        <div class="section-heading">
+            <h2>Guides</h2>
+        </div>
+        <ul class="arrow-list">
+            {%- for guide in my_guides %}
+            <li><a href="{{ guide.url | relative_url }}">{{ guide.title }}</a></li>
+            {%- endfor %}
+        </ul>
+    </div>
+</section>
+{%- endif %}
+
 <!-- 9. Call to action -->
 <section class="cta-banner">
     <div class="container">

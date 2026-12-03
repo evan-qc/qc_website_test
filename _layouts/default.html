@@ -93,6 +93,9 @@
                 <div>
                     <h4>More</h4>
                     <ul>
+                        {%- if site.guides.size > 0 %}
+                        <li><a href="{{ '/guides/' | relative_url }}">Guides</a></li>
+                        {%- endif %}
                         <li><a href="{{ '/for-consulting-firms/' | relative_url }}">For Consulting Firms</a></li>
                         <li><a href="{{ '/careers.html' | relative_url }}">Careers</a></li>
                         <li><a href="{{ '/privacy.html' | relative_url }}">Privacy Policy</a></li>

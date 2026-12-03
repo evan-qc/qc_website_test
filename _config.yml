@@ -148,6 +148,11 @@ collections:
   locations:
     output: true
     permalink: /:name/
+  # Plain-language guides (/guides/...), one file each in _guides/. The
+  # index is guides.html.
+  guides:
+    output: true
+    permalink: /guides/:name/
 
 # Default layouts per content type
 defaults:
@@ -202,6 +207,18 @@ defaults:
       other_clients: []
       case_studies: []
       services: []
+      seo:
+        type: WebPage  # not BlogPosting (see case_studies above)
+  - scope:
+      path: ""
+      type: guides
+    values:
+      layout: guide
+      active_nav: none
+      # Service page slugs this guide supports. The guide links to them, and
+      # each of those service pages lists the guide.
+      services: []
+      rank: 9999
       seo:
         type: WebPage  # not BlogPosting (see case_studies above)
   # Default share image for Open Graph and Twitter cards on every page.

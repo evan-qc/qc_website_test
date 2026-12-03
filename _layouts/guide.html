@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{%- comment -%}
+  Guide (_guides/*.md). A plain-language article: hero, the Markdown body,
+  links to the service pages in `services`, related `links` ({ label, url },
+  e.g. the analytics, automation, and AI pages), and the free session.
+  Write only what is well established or already in this repo. A claim that
+  needs a source goes in a comment, never in the copy.
+{%- endcomment -%}
+<section class="hero hero-compact">
+    <div class="hero-content">
+        <span class="eyebrow">Guide</span>
+        <h1>{{ page.title }}</h1>
+        {%- if page.summary %}
+        <p class="lead">{{ page.summary }}</p>
+        {%- endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container-narrow cs-body">
+        {{ content }}
+
+        {%- assign guide_urls = "" | split: "" %}
+        {%- for slug in page.services %}{% assign guide_url = "/" | append: slug | append: "/" %}{% assign guide_urls = guide_urls | push: guide_url %}{% endfor %}
+        {%- capture guide_service_links %}{% include service-links.html pages=guide_urls sep=" · " %}{% endcapture %}
+        {%- if guide_service_links != "" or page.links %}
+        <aside class="cs-related" aria-label="Related pages">
+            {%- if guide_service_links != "" %}
+            <p><span class="capability-proof-label">How we help</span> {{ guide_service_links }}</p>
+            {%- endif %}
+            {%- if page.links %}
+            <p><span class="capability-proof-label">Read more</span> {% for l in page.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+            {%- endif %}
+        </aside>
+        {%- endif %}
+        <p class="cs-back"><a href="{{ '/guides/' | relative_url }}" class="card-link">All guides</a></p>
+    </div>
+</section>
+
+<section class="cta-banner">
+    <div class="container">
+        <h2>Rather talk it through?</h2>
+        <p>One free hour on your situation, then a written assessment you keep, whether or not you hire us.</p>
+        <div class="hero-cta-row service-cta-row">
+            <a href="{{ '/get-started.html' | relative_url }}" class="btn btn-amber">Book a free session</a>
+        </div>
+        {% include direct-contact.html class="direct-contact--on-dark" %}
+    </div>
+</section>
